@@ -1,0 +1,9 @@
+{
+  "pelvic_incidence": "ignore",
+  "pelvic_tilt": "number",
+  "lumbar_lordosis_angle": "number",
+  "sacral_slope": "number",
+  "pelvic_radius": "number",
+  "degree_spondylolisthesis": "number",
+  "class": "target"
+}

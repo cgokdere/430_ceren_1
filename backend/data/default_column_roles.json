@@ -1,0 +1,15 @@
+{
+  "age": "number",
+  "anaemia": "number",
+  "creatinine_phosphokinase": "number",
+  "diabetes": "number",
+  "ejection_fraction": "number",
+  "high_blood_pressure": "number",
+  "platelets": "number",
+  "serum_creatinine": "number",
+  "serum_sodium": "number",
+  "sex": "category",
+  "smoking": "number",
+  "time": "number",
+  "DEATH_EVENT": "target"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "ignore",
+  "gender": "category",
+  "age": "number",
+  "hypertension": "number",
+  "heart_disease": "number",
+  "ever_married": "category",
+  "work_type": "category",
+  "Residence_type": "category",
+  "avg_glucose_level": "number",
+  "bmi": "number",
+  "smoking_status": "category",
+  "stroke": "target"
+}

@@ -1,0 +1,9 @@
+{
+  "lesion_id": "ignore",
+  "image_id": "ignore",
+  "dx": "category",
+  "dx_type": "target",
+  "age": "number",
+  "sex": "category",
+  "localization": "number"
+}

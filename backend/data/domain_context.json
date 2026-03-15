@@ -1,0 +1,282 @@
+{
+  "Cardiology": {
+    "question": "Will this patient be readmitted to hospital within 30 days of discharge following a heart failure episode?",
+    "description": "Before we look at any data, we define the clinical problem. In Cardiology, we want to predict which patients are most likely to be readmitted to hospital within 30 days after a heart failure discharge — so doctors can arrange follow-up care in advance.",
+    "why_this_matters": "Around 30% of heart failure patients are readmitted within 30 days. Early identification allows nurses to arrange discharge follow-up calls and medication checks.",
+    "default_stats": {
+      "patients": 304,
+      "columns": 12,
+      "missing_pct": 6.8,
+      "class_positive_pct": 33,
+      "class_negative_pct": 67,
+      "positive_label": "Readmitted",
+      "negative_label": "Not Readmitted"
+    }
+  },
+  "Radiology": {
+    "question": "Does this imaging finding indicate a high risk of disease progression?",
+    "description": "Before we look at any data, we define the clinical problem. In Radiology, we want to identify imaging findings that indicate high risk of disease progression for appropriate follow-up.",
+    "why_this_matters": "High-risk imaging findings often need prompt review and follow-up. ML can help prioritise cases so radiologists can focus on the most urgent studies first.",
+    "default_stats": {
+      "patients": 180,
+      "columns": 8,
+      "missing_pct": 4.2,
+      "class_positive_pct": 28,
+      "class_negative_pct": 72,
+      "positive_label": "High risk",
+      "negative_label": "Low risk"
+    }
+  },
+  "Nephrology": {
+    "question": "Does this patient have chronic kidney disease based on their routine blood and urine test results?",
+    "description": "Before we look at any data, we define the clinical problem. In Nephrology, we want to predict chronic kidney disease from routine blood and urine tests.",
+    "why_this_matters": "Early detection of CKD allows lifestyle and medication interventions to slow progression. Routine labs are underused for risk stratification; ML can flag at-risk patients.",
+    "default_stats": {
+      "patients": 420,
+      "columns": 14,
+      "missing_pct": 5.1,
+      "class_positive_pct": 22,
+      "class_negative_pct": 78,
+      "positive_label": "CKD",
+      "negative_label": "No CKD"
+    }
+  },
+  "Oncology": {
+    "question": "Is this breast tissue biopsy malignant (cancerous) or benign (non-cancerous)?",
+    "description": "Before we look at any data, we define the clinical problem. In Oncology, we want to classify biopsy results as malignant or benign.",
+    "why_this_matters": "Accurate classification of biopsies reduces diagnostic delay and supports treatment planning. ML can assist pathologists in consistent interpretation.",
+    "default_stats": {
+      "patients": 569,
+      "columns": 30,
+      "missing_pct": 0,
+      "class_positive_pct": 37,
+      "class_negative_pct": 63,
+      "positive_label": "Malignant",
+      "negative_label": "Benign"
+    }
+  },
+  "Neurology": {
+    "question": "Does this patient show voice-based biomarkers consistent with Parkinson's disease?",
+    "description": "Before we look at any data, we define the clinical problem. In Neurology, we want to detect voice-based biomarkers consistent with Parkinson's disease.",
+    "why_this_matters": "Voice changes can appear early in Parkinson's. Non-invasive voice screening could support earlier referral and diagnosis in resource-limited settings.",
+    "default_stats": {
+      "patients": 195,
+      "columns": 22,
+      "missing_pct": 0,
+      "class_positive_pct": 25,
+      "class_negative_pct": 75,
+      "positive_label": "PD",
+      "negative_label": "Healthy"
+    }
+  },
+  "Endocrinology": {
+    "question": "Does this patient have a hormone-related disorder based on lab and symptoms?",
+    "description": "Before we look at any data, we define the clinical problem. In Endocrinology, we want to identify hormone-related disorders from lab and symptoms.",
+    "why_this_matters": "Hormone disorders are often underdiagnosed. Combining lab results with symptoms in a model can help prioritise who needs specialist review.",
+    "default_stats": {
+      "patients": 270,
+      "columns": 11,
+      "missing_pct": 3.2,
+      "class_positive_pct": 35,
+      "class_negative_pct": 65,
+      "positive_label": "Disorder",
+      "negative_label": "Normal"
+    }
+  },
+  "Hepatology": {
+    "question": "Is this patient at risk of liver disease progression based on liver function tests?",
+    "description": "Before we look at any data, we define the clinical problem. In Hepatology, we want to predict liver disease progression from liver function tests.",
+    "why_this_matters": "Progression risk stratification guides monitoring and treatment. LFTs are widely available; ML can help identify patients who need closer follow-up.",
+    "default_stats": {
+      "patients": 345,
+      "columns": 10,
+      "missing_pct": 7.5,
+      "class_positive_pct": 29,
+      "class_negative_pct": 71,
+      "positive_label": "Progression",
+      "negative_label": "Stable"
+    }
+  },
+  "Mental Health": {
+    "question": "Does this patient show indicators of depression or anxiety from screening scores?",
+    "description": "Before we look at any data, we define the clinical problem. In Mental Health, we want to identify depression or anxiety indicators from screening scores.",
+    "why_this_matters": "Screening tools are used in primary care, but positive screens need timely follow-up. ML can help prioritise and support triage.",
+    "default_stats": {
+      "patients": 380,
+      "columns": 9,
+      "missing_pct": 2.1,
+      "class_positive_pct": 40,
+      "class_negative_pct": 60,
+      "positive_label": "Positive screen",
+      "negative_label": "Negative screen"
+    }
+  },
+  "Pulmonology": {
+    "question": "Is this COPD patient at high risk of a severe exacerbation requiring hospitalisation in the next 3 months?",
+    "description": "Before we look at any data, we define the clinical problem. In Pulmonology, we want to predict severe COPD exacerbation risk in the next 3 months.",
+    "why_this_matters": "Exacerbations drive morbidity and cost. Identifying high-risk patients allows targeted interventions and care bundles to reduce admissions.",
+    "default_stats": {
+      "patients": 256,
+      "columns": 13,
+      "missing_pct": 8.2,
+      "class_positive_pct": 31,
+      "class_negative_pct": 69,
+      "positive_label": "Exacerbation",
+      "negative_label": "Stable"
+    }
+  },
+  "Haematology — Anaemia": {
+    "question": "Does this patient have anaemia or require further haematology work-up?",
+    "description": "Before we look at any data, we define the clinical problem. In Haematology — Anaemia, we want to identify anaemia or need for further work-up.",
+    "why_this_matters": "Anaemia is common and often under-recognised. Using routine FBC and context, ML can flag patients who need investigation or treatment.",
+    "default_stats": {
+      "patients": 410,
+      "columns": 9,
+      "missing_pct": 1.5,
+      "class_positive_pct": 26,
+      "class_negative_pct": 74,
+      "positive_label": "Anaemia",
+      "negative_label": "Normal"
+    }
+  },
+  "Dermatology": {
+    "question": "Is this skin lesion likely benign (harmless) or malignant (potentially cancerous)?",
+    "description": "Before we look at any data, we define the clinical problem. In Dermatology, we want to classify skin lesions as benign or malignant.",
+    "why_this_matters": "Early detection of malignant lesions saves lives. Decision support can help non-specialists decide which lesions need urgent referral.",
+    "default_stats": {
+      "patients": 600,
+      "columns": 15,
+      "missing_pct": 0,
+      "class_positive_pct": 18,
+      "class_negative_pct": 82,
+      "positive_label": "Malignant",
+      "negative_label": "Benign"
+    }
+  },
+  "Ophthalmology": {
+    "question": "Is this eye condition likely to progress or require intervention?",
+    "description": "Before we look at any data, we define the clinical problem. In Ophthalmology, we want to predict progression or need for intervention.",
+    "why_this_matters": "Many eye conditions are treatable if caught in time. Risk stratification helps prioritise referrals and follow-up intervals.",
+    "default_stats": {
+      "patients": 220,
+      "columns": 10,
+      "missing_pct": 4.0,
+      "class_positive_pct": 24,
+      "class_negative_pct": 76,
+      "positive_label": "Progression",
+      "negative_label": "Stable"
+    }
+  },
+  "Orthopaedics": {
+    "question": "Will this patient require surgical intervention based on imaging and mobility scores?",
+    "description": "Before we look at any data, we define the clinical problem. In Orthopaedics, we want to predict need for surgical intervention.",
+    "why_this_matters": "Predicting who will need surgery supports planning and consent discussions. It also helps allocate theatre and rehab resources.",
+    "default_stats": {
+      "patients": 310,
+      "columns": 12,
+      "missing_pct": 5.8,
+      "class_positive_pct": 38,
+      "class_negative_pct": 62,
+      "positive_label": "Surgery",
+      "negative_label": "Conservative"
+    }
+  },
+  "ICU / Sepsis": {
+    "question": "Will this ICU patient develop sepsis in the next 6 hours based on current vital signs and lab results?",
+    "description": "Before we look at any data, we define the clinical problem. In ICU / Sepsis, we want to predict sepsis in the next 6 hours from vitals and labs.",
+    "why_this_matters": "Early sepsis recognition is critical. ML can continuously assess risk from routine vitals and labs to trigger earlier intervention.",
+    "default_stats": {
+      "patients": 330,
+      "columns": 40,
+      "missing_pct": 12.0,
+      "class_positive_pct": 20,
+      "class_negative_pct": 80,
+      "positive_label": "Sepsis",
+      "negative_label": "No sepsis"
+    }
+  },
+  "Obstetrics — Fetal Health": {
+    "question": "Is this fetal cardiotocography reading normal, suspicious, or pathological?",
+    "description": "Before we look at any data, we define the clinical problem. In Obstetrics — Fetal Health, we want to classify fetal CTG as normal, suspicious, or pathological.",
+    "why_this_matters": "CTG interpretation is variable. Decision support can help identify traces that need urgent review and reduce missed pathology.",
+    "default_stats": {
+      "patients": 2126,
+      "columns": 21,
+      "missing_pct": 0,
+      "class_positive_pct": 22,
+      "class_negative_pct": 78,
+      "positive_label": "Pathological",
+      "negative_label": "Normal"
+    }
+  },
+  "Cardiology — Arrhythmia": {
+    "question": "Does this rhythm strip indicate a dangerous arrhythmia requiring intervention?",
+    "description": "Before we look at any data, we define the clinical problem. In Cardiology — Arrhythmia, we want to detect dangerous arrhythmias from rhythm strips.",
+    "why_this_matters": "Dangerous arrhythmias need rapid response. ML can support first-line screening of rhythm strips before specialist review.",
+    "default_stats": {
+      "patients": 180,
+      "columns": 18,
+      "missing_pct": 0,
+      "class_positive_pct": 15,
+      "class_negative_pct": 85,
+      "positive_label": "Dangerous",
+      "negative_label": "Normal"
+    }
+  },
+  "Oncology — Cervical": {
+    "question": "Is this cervical screening result indicative of high-grade lesion or cancer risk?",
+    "description": "Before we look at any data, we define the clinical problem. In Oncology — Cervical, we want to assess cervical screening for high-grade lesion or cancer risk.",
+    "why_this_matters": "Identifying high-grade lesions early improves outcomes. ML can support consistent triage of screening results and follow-up.",
+    "default_stats": {
+      "patients": 858,
+      "columns": 36,
+      "missing_pct": 0,
+      "class_positive_pct": 6,
+      "class_negative_pct": 94,
+      "positive_label": "High grade",
+      "negative_label": "Low/Negative"
+    }
+  },
+  "Thyroid / Endocrinology": {
+    "question": "Does this patient have thyroid dysfunction based on TSH and related tests?",
+    "description": "Before we look at any data, we define the clinical problem. In Thyroid / Endocrinology, we want to identify thyroid dysfunction from TSH and related tests.",
+    "why_this_matters": "Thyroid dysfunction is common and treatable. Combining TSH with context can improve case-finding and reduce unnecessary testing.",
+    "default_stats": {
+      "patients": 3772,
+      "columns": 15,
+      "missing_pct": 2.3,
+      "class_positive_pct": 5,
+      "class_negative_pct": 95,
+      "positive_label": "Dysfunction",
+      "negative_label": "Normal"
+    }
+  },
+  "Pharmacy": {
+    "question": "Is this patient at high risk of adverse drug reaction or non-adherence?",
+    "description": "Before we look at any data, we define the clinical problem. In Pharmacy, we want to predict adverse drug reaction or non-adherence risk.",
+    "why_this_matters": "ADR and non-adherence drive avoidable harm and cost. Risk stratification can target pharmacist review and patient support.",
+    "default_stats": {
+      "patients": 290,
+      "columns": 14,
+      "missing_pct": 6.5,
+      "class_positive_pct": 42,
+      "class_negative_pct": 58,
+      "positive_label": "High risk",
+      "negative_label": "Low risk"
+    }
+  },
+  "Cardiology — Stroke": {
+    "question": "Will this patient have a stroke based on health and demographic risk factors?",
+    "description": "Before we look at any data, we define the clinical problem. In Cardiology — Stroke, we want to predict stroke occurrence from risk factors such as hypertension, heart disease, glucose level, BMI, and smoking status (based on the Stroke Prediction Dataset).",
+    "why_this_matters": "Stroke is a leading cause of disability and death. Early risk stratification from routine clinical and demographic data can support preventive interventions and targeted follow-up.",
+    "default_stats": {
+      "patients": 5110,
+      "columns": 12,
+      "missing_pct": 3.9,
+      "class_positive_pct": 5,
+      "class_negative_pct": 95,
+      "positive_label": "Stroke",
+      "negative_label": "No stroke"
+    }
+  }
+}

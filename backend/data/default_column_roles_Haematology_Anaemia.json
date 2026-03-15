@@ -1,0 +1,8 @@
+{
+  "Gender": "category",
+  "Hemoglobin": "number",
+  "MCH": "number",
+  "MCHC": "number",
+  "MCV": "number",
+  "Result": "target"
+}

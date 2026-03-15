@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en" data-theme="nature">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Step 4 — Model & Parameters · HEALTH-AI ML Tool</title>
+  <script>
+    if (!localStorage.getItem('healthAI_step3Done')) { sessionStorage.setItem('healthAI_gateBlocked', '4'); window.location.replace('step3.html'); }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <nav class="nav" role="navigation" aria-label="Main">
+    <div class="nav-brand">
+      <div class="nav-logo">H</div>
+      <div>
+        <div class="nav-title">HEALTH-AI · ML Learning Tool</div>
+        <div class="nav-subtitle">Erasmus+ KA220-HED · For Healthcare Professionals</div>
+      </div>
+    </div>
+    <div class="nav-right">
+      <div class="nav-chip" id="domainBtn"><span class="nav-chip-dot"></span> Domain: <b id="domainLabel">Cardiology</b> ▾</div>
+      <button class="nav-btn" id="openA11yBtn" aria-label="Open accessibility options" style="display:flex;align-items:center;gap:6px;border:none;background:transparent;"><span class="a11y-nav-icon" aria-hidden="true"></span> Accessibility</button>
+      <select class="theme-selector" id="themeSelector" aria-label="Choose colour theme">
+        <option value="nature">Default (Green)</option>
+        <option value="light">Light Theme</option>
+        <option value="dark">Aubergine (Dark)</option>
+        <option value="neon">Neon Night</option>
+      </select>
+      <button class="nav-btn" id="resetAll">↺ Reset</button>
+      <a href="help.html" class="nav-btn">? Help</a>
+    </div>
+  </nav>
+
+  <main id="main-content" class="wrap">
+    <div class="domain-scroll-wrapper" role="region" aria-label="Clinical domain selection">
+      <div class="domain-bar" id="domainBar">
+        <div class="domain-pill" data-domain="Cardiology" role="button" tabindex="0">Cardiology</div>
+        <div class="domain-pill" data-domain="Radiology" role="button" tabindex="0">Radiology</div>
+        <div class="domain-pill" data-domain="Nephrology" role="button" tabindex="0">Nephrology</div>
+        <div class="domain-pill" data-domain="Oncology" role="button" tabindex="0">Oncology</div>
+        <div class="domain-pill" data-domain="Neurology" role="button" tabindex="0">Neurology</div>
+        <div class="domain-pill" data-domain="Endocrinology" role="button" tabindex="0">Endocrinology</div>
+        <div class="domain-pill" data-domain="Hepatology" role="button" tabindex="0">Hepatology</div>
+        <div class="domain-pill" data-domain="Mental Health" role="button" tabindex="0">Mental Health</div>
+        <div class="domain-pill" data-domain="Pulmonology" role="button" tabindex="0">Pulmonology</div>
+        <div class="domain-pill" data-domain="Haematology — Anaemia" role="button" tabindex="0">Haematology — Anaemia</div>
+        <div class="domain-pill" data-domain="Dermatology" role="button" tabindex="0">Dermatology</div>
+        <div class="domain-pill" data-domain="Ophthalmology" role="button" tabindex="0">Ophthalmology</div>
+        <div class="domain-pill" data-domain="Orthopaedics" role="button" tabindex="0">Orthopaedics</div>
+        <div class="domain-pill" data-domain="ICU / Sepsis" role="button" tabindex="0">ICU / Sepsis</div>
+        <div class="domain-pill" data-domain="Obstetrics — Fetal Health" role="button" tabindex="0">Obstetrics — Fetal Health</div>
+        <div class="domain-pill" data-domain="Cardiology — Arrhythmia" role="button" tabindex="0">Cardiology — Arrhythmia</div>
+        <div class="domain-pill" data-domain="Oncology — Cervical" role="button" tabindex="0">Oncology — Cervical</div>
+        <div class="domain-pill" data-domain="Thyroid / Endocrinology" role="button" tabindex="0">Thyroid / Endocrinology</div>
+        <div class="domain-pill" data-domain="Pharmacy" role="button" tabindex="0">Pharmacy</div>
+        <div class="domain-pill" data-domain="Cardiology — Stroke" role="button" tabindex="0">Cardiology — Stroke</div>
+      </div>
+    </div>
+
+    <div class="stepper" role="navigation" aria-label="Pipeline steps">
+      <a href="index.html" class="step-btn done" data-step="1"><div class="step-num"><span>1</span></div><div class="step-label"><b>Clinical Context</b><small>Use case &amp; goals</small></div></a>
+      <a href="step2.html" class="step-btn done" data-step="2"><div class="step-num"><span>2</span></div><div class="step-label"><b>Data Exploration</b><small>Upload &amp; understand</small></div></a>
+      <a href="step3.html" class="step-btn done" data-step="3"><div class="step-num"><span>3</span></div><div class="step-label"><b>Data Preparation</b><small>Clean &amp; split data</small></div></a>
+      <a href="step4.html" class="step-btn active" data-step="4" aria-current="step"><div class="step-num"><span>4</span></div><div class="step-label"><b>Model &amp; Parameters</b><small>Select &amp; tune</small></div></a>
+      <a href="step5.html" class="step-btn" data-step="5"><div class="step-num"><span>5</span></div><div class="step-label"><b>Results</b><small>Metrics &amp; matrix</small></div></a>
+      <a href="step6.html" class="step-btn" data-step="6"><div class="step-num"><span>6</span></div><div class="step-label"><b>Explainability</b><small>Why this prediction?</small></div></a>
+      <a href="step7.html" class="step-btn" data-step="7"><div class="step-num"><span>7</span></div><div class="step-label"><b>Ethics &amp; Bias</b><small>Fairness check</small></div></a>
+    </div>
+
+    <section class="screen active" id="step-4">
+      <div class="screen-header">
+        <div>
+          <span class="step-tag">STEP 4 OF 7</span>
+          <h2>Model Selection &amp; Parameter Tuning</h2>
+          <p>Choose a machine learning algorithm, adjust its settings, and train it on your patient data. Try different models and compare their accuracy.</p>
+        </div>
+        <div class="hdr-right">
+          <a href="step5.html" class="btn primary" id="step4NextBtn">Next Step →</a>
+        </div>
+      </div>
+      <div class="step4-layout">
+        <aside class="step4-sidebar">
+          <div class="card">
+            <div class="card-title">Choose Algorithm</div>
+            <p class="text-muted" style="font-size:12px;margin-top:-4px;margin-bottom:8px;">Select at least one model to enable Next Step. Click to view parameters and train.</p>
+            <div class="model-tabs">
+              <div class="model-tab active selected" data-model="knn"><span class="model-tab-check" aria-hidden="true">✓</span>KNN</div>
+              <div class="model-tab" data-model="svm"><span class="model-tab-check" aria-hidden="true">✓</span>SVM</div>
+              <div class="model-tab" data-model="dt"><span class="model-tab-check" aria-hidden="true">✓</span>Decision Tree</div>
+              <div class="model-tab" data-model="rf"><span class="model-tab-check" aria-hidden="true">✓</span>Random Forest</div>
+              <div class="model-tab" data-model="lr"><span class="model-tab-check" aria-hidden="true">✓</span>Logistic Reg.</div>
+              <div class="model-tab" data-model="nb"><span class="model-tab-check" aria-hidden="true">✓</span>Naïve Bayes</div>
+            </div>
+            <div class="model-desc" id="modelDesc"><b>K-Nearest Neighbors (KNN)</b> — Finds the <b>K most similar past patients</b> and predicts based on their outcomes. Adjust K to see how the neighbourhood radius changes.</div>
+            <div id="modelParamsKnn" class="model-params-block">
+              <label class="lbl">K — Number of Similar Patients</label>
+              <div class="slider-wrap">
+                <div class="slider-row">
+                  <input type="range" min="1" max="25" step="1" value="5" id="knnK" />
+                  <div class="slider-val" id="knnKVal">5</div>
+                </div>
+              </div>
+            </div>
+            <div id="modelParamsSvm" class="model-params-block" style="display:none">
+              <label class="lbl">C — Regularization (margin vs. fit)</label>
+              <div class="slider-wrap"><div class="slider-row"><input type="range" min="0.01" max="10" step="0.1" value="1" id="svmC"/><div class="slider-val" id="svmCVal">1</div></div></div>
+              <label class="lbl">Kernel</label>
+              <div class="dropdown-wrap" id="svmKernelWrap"><button type="button" class="dropdown-trigger"><span class="dropdown-trigger-text">RBF</span><span class="dropdown-trigger-icon">▾</span></button><div class="dropdown-panel"><button type="button" class="dropdown-option selected" data-label="RBF">RBF</button><button type="button" class="dropdown-option" data-label="Linear">Linear</button><button type="button" class="dropdown-option" data-label="Polynomial">Polynomial</button></div></div>
+              <label class="lbl">Gamma (RBF/Poly kernel scale)</label>
+              <div class="slider-wrap"><div class="slider-row"><input type="range" min="0.01" max="2" step="0.01" value="0.1" id="svmGamma"/><div class="slider-val" id="svmGammaVal">0.1</div></div></div>
+            </div>
+            <div id="modelParamsDt" class="model-params-block" style="display:none">
+              <label class="lbl">Max depth (limit tree depth)</label>
+              <div class="slider-wrap"><div class="slider-row"><input type="range" min="2" max="20" step="1" value="5" id="dtDepth"/><div class="slider-val" id="dtDepthVal">5</div></div></div>
+              <label class="lbl">Min samples per leaf</label>
+              <div class="slider-wrap"><div class="slider-row"><input type="range" min="1" max="20" step="1" value="2" id="dtMinLeaf"/><div class="slider-val" id="dtMinLeafVal">2</div></div></div>
+            </div>
+            <div id="modelParamsRf" class="model-params-block" style="display:none">
+              <label class="lbl">Number of trees</label>
+              <div class="slider-wrap"><div class="slider-row"><input type="range" min="10" max="200" step="10" value="100" id="rfTrees"/><div class="slider-val" id="rfTreesVal">100</div></div></div>
+            </div>
+            <div id="modelParamsLr" class="model-params-block" style="display:none">
+              <label class="lbl">C — Inverse regularization</label>
+              <div class="slider-wrap"><div class="slider-row"><input type="range" min="0.01" max="10" step="0.1" value="1" id="lrC"/><div class="slider-val" id="lrCVal">1</div></div></div>
+            </div>
+            <div id="modelParamsNb" class="model-params-block" style="display:none">
+              <label class="lbl">Alpha — Smoothing</label>
+              <div class="slider-wrap"><div class="slider-row"><input type="range" min="0.01" max="2" step="0.05" value="1" id="nbAlpha"/><div class="slider-val" id="nbAlphaVal">1</div></div></div>
+            </div>
+            <div class="btn-row">
+              <button class="btn teal" id="trainModelBtn" style="flex:1;">⚡ Train Model</button>
+              <button class="btn">+ Compare</button>
+            </div>
+          </div>
+        </aside>
+        <div class="step4-viz-center">
+          <div class="card step4-viz-card">
+            <div class="card-title">Algorithm Visualization</div>
+            <div class="model-viz model-viz-large" id="modelViz" aria-hidden="true">
+              <div class="model-viz-inner" data-viz="knn">
+                <h3 class="model-viz-title">KNN — How It Finds Similar Patients</h3>
+                <p class="model-viz-subtitle">The model finds the K nearest past patients and predicts from their outcomes.</p>
+                <svg viewBox="0 0 200 120" class="algo-svg algo-svg-large" id="knnSvg"><title>KNN: K nearest neighbors</title><circle id="knnCircle" cx="100" cy="60" r="48" fill="none" stroke="var(--primary)" stroke-width="1.8" stroke-dasharray="6 4" opacity="0.9"/><circle cx="58" cy="38" r="7" fill="var(--good)" stroke="white" stroke-width="1"/><circle cx="88" cy="68" r="7" fill="var(--good)" stroke="white" stroke-width="1"/><circle cx="132" cy="48" r="7" fill="var(--bad)" stroke="white" stroke-width="1"/><circle cx="118" cy="88" r="7" fill="var(--good)" stroke="white" stroke-width="1"/><circle cx="68" cy="82" r="7" fill="var(--bad)" stroke="white" stroke-width="1"/><circle cx="100" cy="60" r="9" fill="var(--primary)" stroke="white" stroke-width="2"/></svg>
+                <p class="model-viz-caption">New patient (centre); green = Not Readmitted, red = Readmitted. Change K to see the neighbourhood size.</p>
+                <div class="clinical-meaning-box"><span class="clinical-meaning-icon">✓</span> <strong>Clinical meaning:</strong> The model finds the most similar past patients. If most of them were readmitted, the prediction is Readmit; otherwise Safe.</div>
+              </div>
+              <div class="model-viz-inner" data-viz="svm" style="display:none">
+                <h3 class="model-viz-title">SVM — Margins &amp; Decision Boundary</h3>
+                <p class="model-viz-subtitle">SVM draws the widest possible boundary. Support vectors are the hardest patients to classify.</p>
+                <svg viewBox="0 0 200 120" class="algo-svg algo-svg-large"><title>SVM</title><ellipse cx="55" cy="60" rx="28" ry="32" fill="var(--good-bg)" stroke="var(--good)" stroke-width="1.5"/><text x="55" y="62" text-anchor="middle" font-size="11" fill="var(--text-muted)">Class 0</text><ellipse cx="145" cy="60" rx="28" ry="32" fill="var(--bad-bg)" stroke="var(--bad)" stroke-width="1.5"/><text x="145" y="62" text-anchor="middle" font-size="11" fill="var(--text-muted)">Class 1</text><line x1="18" y1="60" x2="182" y2="60" stroke="var(--primary)" stroke-width="2.5"/><line x1="18" y1="38" x2="182" y2="82" stroke="var(--primary)" stroke-width="1.2" stroke-dasharray="4 3"/><text x="100" y="108" text-anchor="middle" font-size="10" fill="var(--text-muted)">Margin / boundary</text></svg>
+                <p class="model-viz-caption model-viz-params" id="svmParamsLabel">C = 1, kernel = RBF, γ = 0.1</p>
+                <div class="clinical-meaning-box"><span class="clinical-meaning-icon">✓</span> <strong>Clinical meaning:</strong> The boundary is the &quot;line of uncertainty&quot;. Patients far from the line are clear cases; those near it need the most caution.</div>
+              </div>
+              <div class="model-viz-inner" data-viz="dt" style="display:none">
+                <h3 class="model-viz-title">Decision Tree — Clinical Flowchart</h3>
+                <p class="model-viz-subtitle">The tree asks Yes/No questions. Deeper trees branch out more; watch for overfitting.</p>
+                <svg viewBox="0 0 200 120" class="algo-svg algo-svg-large" id="dtSvg"><title>Decision Tree</title><path d="M100 10 v18 M100 28 h-42 v10 h42 M58 38 v18 M58 56 h-14 M100 28 h42 v10 h-42 M142 38 v18 M142 56 h14" stroke="var(--primary)" fill="none" stroke-width="1.6"/><circle cx="100" cy="19" r="9" fill="var(--bg-subtle)" stroke="var(--primary)"/><text x="100" y="23" text-anchor="middle" font-size="9" fill="var(--text-primary)">Root</text><circle cx="58" cy="47" r="7" fill="var(--bg-subtle)" stroke="var(--primary)"/><text x="58" y="50" text-anchor="middle" font-size="8">x&lt;a?</text><circle cx="142" cy="47" r="7" fill="var(--bg-subtle)" stroke="var(--primary)"/><text x="142" y="50" text-anchor="middle" font-size="8">x≥a?</text><rect x="28" y="68" width="40" height="18" rx="3" fill="var(--good-bg)" stroke="var(--good)"/><text x="48" y="80" text-anchor="middle" font-size="9">0</text><rect x="132" y="68" width="40" height="18" rx="3" fill="var(--bad-bg)" stroke="var(--bad)"/><text x="152" y="80" text-anchor="middle" font-size="9">1</text><text id="dtDepthLabel" x="100" y="105" text-anchor="middle" font-size="10" fill="var(--text-muted)">max depth = 5</text></svg>
+                <p class="model-viz-caption model-viz-params" id="dtMinLeafLabel">min samples per leaf = 2</p>
+                <div class="clinical-meaning-box"><span class="clinical-meaning-icon">✓</span> <strong>Clinical meaning:</strong> Each question (e.g. EF &lt; 38%?) splits patients. Follow the path to a Readmit or Safe leaf.</div>
+              </div>
+              <div class="model-viz-inner" data-viz="rf" style="display:none">
+                <h3 class="model-viz-title">Random Forest — Committee Voting</h3>
+                <p class="model-viz-subtitle">Each mini-tree is trained on a random slice of data. All trees vote; majority wins.</p>
+                <div class="algo-viz-dynamic" id="rfVizContainer" aria-label="Random Forest trees"></div>
+                <p class="model-viz-caption">Change &quot;Number of trees&quot; to see the count update.</p>
+                <div class="clinical-meaning-box"><span class="clinical-meaning-icon">✓</span> <strong>Clinical meaning:</strong> Like getting second opinions from many doctors. More stable than a single tree.</div>
+              </div>
+              <div class="model-viz-inner" data-viz="lr" style="display:none">
+                <h3 class="model-viz-title">Logistic Regression — Probability S-Curve</h3>
+                <p class="model-viz-subtitle">Watch the curve steepness react to the Regularisation (C) slider. Low C = smooth, High C = steep.</p>
+                <svg viewBox="0 0 200 120" class="algo-svg algo-svg-large"><title>Logistic regression</title><path d="M25 95 Q75 80 100 65 T175 35" stroke="var(--primary)" fill="none" stroke-width="2.2"/><circle cx="35" cy="93" r="5" fill="var(--bad)"/><circle cx="80" cy="78" r="5" fill="var(--bad)"/><circle cx="120" cy="62" r="5" fill="var(--good)"/><circle cx="165" cy="40" r="5" fill="var(--good)"/><text x="20" y="100" font-size="9" fill="var(--text-muted)">0</text><text x="180" y="32" font-size="9" fill="var(--text-muted)">1</text><text x="100" y="18" text-anchor="middle" font-size="10" fill="var(--text-muted)">P(class=1)</text></svg>
+                <p class="model-viz-caption model-viz-params" id="lrParamsLabel">C = 1</p>
+                <div class="clinical-meaning-box"><span class="clinical-meaning-icon">✓</span> <strong>Clinical meaning:</strong> The S-curve turns measurements into a risk (0–100%). The steep part is the critical &quot;tipping point&quot; for intervention.</div>
+              </div>
+              <div class="model-viz-inner" data-viz="nb" style="display:none">
+                <h3 class="model-viz-title">Naïve Bayes — Independent Feature Risks</h3>
+                <p class="model-viz-subtitle">Combines each measurement&apos;s independent risk. Each factor shifts the final probability.</p>
+                <svg viewBox="0 0 200 120" class="algo-svg algo-svg-large"><title>Naive Bayes</title><rect x="20" y="28" width="50" height="58" rx="6" fill="var(--good-bg)" stroke="var(--good)"/><text x="45" y="62" text-anchor="middle" font-size="10">P(Class)</text><rect x="75" y="35" width="50" height="44" rx="6" fill="var(--info-bg)" stroke="var(--info)"/><text x="100" y="62" text-anchor="middle" font-size="9">P(Feat.|Class)</text><rect x="130" y="28" width="50" height="58" rx="6" fill="var(--bad-bg)" stroke="var(--bad)"/><text x="155" y="62" text-anchor="middle" font-size="9">P(Class|Feat.)</text><text x="100" y="95" text-anchor="middle" font-size="9" fill="var(--text-muted)">Bayes: posterior ∝ likelihood × prior</text></svg>
+                <p class="model-viz-caption model-viz-params" id="nbParamsLabel">α = 1</p>
+                <div class="clinical-meaning-box"><span class="clinical-meaning-icon">✓</span> <strong>Clinical meaning:</strong> Each feature contributes independently. Useful baseline when you want to see which measurement drives risk most.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="step4-comparison-wrap">
+        <div class="card">
+          <div class="card-title">Model Comparison</div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Model &amp; Settings</th><th>Accuracy</th><th>Sensitivity</th><th>Specificity</th><th>AUC</th></tr></thead>
+              <tbody id="comparisonTbody">
+                <tr class="comparison-empty"><td colspan="5" class="text-muted">Click <strong>Train Model</strong> to add a trained model here.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="screen-footer">
+        <small>Step 4 / 7 · Model &amp; Parameters</small>
+        <div style="display:flex;gap:8px;">
+          <a href="step3.html" class="btn">← Previous</a>
+          <a href="step5.html" class="btn primary" id="step4NextFooter">Next Step →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="a11y-overlay" id="a11yOverlay">
+    <div class="a11y-box">
+      <div class="a11y-title-row"><div class="a11y-title"><span class="a11y-nav-icon" aria-hidden="true"></span> Accessibility</div><button class="a11y-close" id="a11yCloseBtn">✕</button></div>
+      <div class="a11y-setting"><div class="a11y-setting-title">Text Size</div><div class="a11y-toggle-group"><button class="a11y-toggle-btn active" id="btnTextStandard">Standard</button><button class="a11y-toggle-btn" id="btnTextLarge">Large +</button></div></div>
+      <div class="a11y-setting"><div class="a11y-setting-title">Contrast</div><div class="a11y-toggle-group"><button class="a11y-toggle-btn active" id="btnContrastStandard">Standard</button><button class="a11y-toggle-btn" id="btnContrastHigh">Colorblind</button></div></div>
+    </div>
+  </div>
+  <div class="custom-confirm-overlay" id="customConfirmOverlay">
+    <div class="custom-confirm-box">
+      <div class="custom-confirm-icon">⚠</div>
+      <div class="custom-confirm-title" id="customConfirmTitle">Are you sure?</div>
+      <div class="custom-confirm-message" id="customConfirmMessage"></div>
+      <div class="custom-confirm-actions"><button class="btn" id="customConfirmCancel">Cancel</button><button class="btn primary" id="customConfirmOk">Yes, proceed</button></div>
+    </div>
+  </div>
+
+  <script src="js/shared.js"></script>
+  <script src="js/api.js"></script>
+  <script>
+    (function() {
+      var modelInfo = {
+        knn: { desc: '<b>K-Nearest Neighbors (KNN)</b> — Finds the <b>K most similar past patients</b> and predicts based on their outcomes. Adjust K to see how the neighbourhood radius changes.', params: 'knn' },
+        svm: { desc: '<b>Support Vector Machine (SVM)</b> — Finds a <b>boundary (hyperplane)</b> that best separates the two classes with maximum margin. Good when classes are separable.', params: 'svm' },
+        dt: { desc: '<b>Decision Tree</b> — A tree of if/else rules on features; each leaf gives a prediction. Easy to interpret; risk of overfitting.', params: 'dt' },
+        rf: { desc: '<b>Random Forest</b> — Many decision trees trained on random subsets; they <b>vote</b> for the final prediction. Robust and accurate.', params: 'rf' },
+        lr: { desc: '<b>Logistic Regression</b> — Fits an <b>S-curve (sigmoid)</b> to estimate probability of the positive class. Simple and interpretable.', params: 'lr' },
+        nb: { desc: '<b>Naïve Bayes</b> — Uses <b>Bayes’ rule</b> with the assumption that features are independent given the class. Fast and works well on text/categorical data.', params: 'nb' }
+      };
+      var tabs = document.querySelectorAll('.model-tab');
+      var vizInners = document.querySelectorAll('.model-viz-inner');
+      var descEl = document.getElementById('modelDesc');
+      var knnK = document.getElementById('knnK');
+      var knnKVal = document.getElementById('knnKVal');
+      var knnCircle = document.getElementById('knnCircle');
+      var rfTrees = document.getElementById('rfTrees');
+      var dtDepth = document.getElementById('dtDepth');
+      var dtDepthLabel = document.getElementById('dtDepthLabel');
+      var dtMinLeaf = document.getElementById('dtMinLeaf');
+      var dtMinLeafLabel = document.getElementById('dtMinLeafLabel');
+      var svmC = document.getElementById('svmC');
+      var svmGamma = document.getElementById('svmGamma');
+      var svmKernelWrap = document.getElementById('svmKernelWrap');
+      var lrParamsLabel = document.getElementById('lrParamsLabel');
+      var nbParamsLabel = document.getElementById('nbParamsLabel');
+      var svmParamsLabel = document.getElementById('svmParamsLabel');
+      function getSvmKernelLabel() {
+        if (!svmKernelWrap) return 'RBF';
+        var t = svmKernelWrap.querySelector('.dropdown-trigger-text');
+        return t ? t.textContent.trim() : 'RBF';
+      }
+      function updateSvmParamsLabel() {
+        if (!svmParamsLabel) return;
+        var c = svmC ? svmC.value : '1';
+        var g = svmGamma ? svmGamma.value : '0.1';
+        svmParamsLabel.textContent = 'C = ' + c + ', kernel = ' + getSvmKernelLabel() + ', \u03B3 = ' + g;
+      }
+      function updateDtMinLeafLabel(v) {
+        v = parseInt(v, 10) || 2;
+        if (dtMinLeafLabel) dtMinLeafLabel.textContent = 'min samples per leaf = ' + v;
+      }
+      function updateLrParamsLabel() {
+        var c = document.getElementById('lrC');
+        if (lrParamsLabel && c) lrParamsLabel.textContent = 'C = ' + c.value;
+      }
+      function updateNbParamsLabel() {
+        var a = document.getElementById('nbAlpha');
+        if (nbParamsLabel && a) nbParamsLabel.textContent = '\u03B1 = ' + a.value;
+      }
+      function updateKnnViz(k) {
+        k = parseInt(k, 10) || 5;
+        if (knnCircle) knnCircle.setAttribute('r', 35 + Math.min(k * 2, 25));
+      }
+      function updateRfViz(n) {
+        n = parseInt(n, 10) || 100;
+        var container = document.getElementById('rfVizContainer');
+        if (!container) return;
+        var maxShow = 12;
+        var boxes = Math.min(n, maxShow);
+        var html = '<div class="rf-trees-row">';
+        for (var i = 0; i < boxes; i++) html += '<div class="rf-tree-box">Tree ' + (i + 1) + '</div>';
+        if (n > maxShow) html += '<span class="rf-more">+ ' + (n - maxShow) + ' more</span>';
+        html += '</div><div class="rf-vote-box">Vote (' + n + ' trees)</div>';
+        container.innerHTML = html;
+      }
+      function updateDtDepthLabel(d) {
+        d = parseInt(d, 10) || 5;
+        if (dtDepthLabel) dtDepthLabel.textContent = 'max depth = ' + d;
+      }
+      function showParamsBlock(id) {
+        ['knn','svm','dt','rf','lr','nb'].forEach(function(m) {
+          var el = document.getElementById('modelParams' + m.charAt(0).toUpperCase() + m.slice(1));
+          if (el) el.style.display = (m === id ? 'block' : 'none');
+        });
+      }
+      function countSelected() {
+        return document.querySelectorAll('.model-tab.selected').length;
+      }
+      function updateStep4NextButtons() {
+        var n = countSelected();
+        var disabled = n === 0;
+        ['step4NextBtn', 'step4NextFooter'].forEach(function(id) {
+          var a = document.getElementById(id);
+          if (!a) return;
+          if (disabled) {
+            a.removeAttribute('href');
+            a.href = '#';
+            a.classList.add('disabled');
+            a.setAttribute('aria-disabled', 'true');
+            a.title = 'Select at least one algorithm to continue.';
+          } else {
+            a.href = 'step5.html';
+            a.classList.remove('disabled');
+            a.removeAttribute('aria-disabled');
+            a.removeAttribute('title');
+          }
+        });
+      }
+      function selectModel(id, toggleSelected) {
+        var tab = document.querySelector('.model-tab[data-model="' + id + '"]');
+        if (toggleSelected && tab) tab.classList.toggle('selected');
+        tabs.forEach(function(t) { t.classList.toggle('active', t.getAttribute('data-model') === id); });
+        vizInners.forEach(function(v) { v.style.display = v.getAttribute('data-viz') === id ? 'block' : 'none'; });
+        if (modelInfo[id]) {
+          if (descEl) descEl.innerHTML = modelInfo[id].desc;
+          showParamsBlock(modelInfo[id].params);
+        }
+        if (id === 'knn') updateKnnViz(knnK ? knnK.value : 5);
+        if (id === 'rf') updateRfViz(rfTrees ? rfTrees.value : 100);
+        if (id === 'dt') { updateDtDepthLabel(dtDepth ? dtDepth.value : 5); updateDtMinLeafLabel(dtMinLeaf ? dtMinLeaf.value : 2); }
+        if (id === 'svm') updateSvmParamsLabel();
+        if (id === 'lr') updateLrParamsLabel();
+        if (id === 'nb') updateNbParamsLabel();
+        updateStep4NextButtons();
+      }
+      tabs.forEach(function(t) {
+        t.addEventListener('click', function() { selectModel(t.getAttribute('data-model'), true); });
+      });
+      ['step4NextBtn', 'step4NextFooter'].forEach(function(id) {
+        var a = document.getElementById(id);
+        if (a) a.addEventListener('click', function(e) {
+          if (countSelected() === 0) { e.preventDefault(); return false; }
+        });
+      });
+      updateStep4NextButtons();
+      if (knnK && knnKVal) {
+        knnK.addEventListener('input', function() {
+          var v = this.value;
+          knnKVal.textContent = v;
+          updateKnnViz(v);
+        });
+      }
+      // Slider–value sync for other models
+      function bindSlider(id, valId) {
+        var s = document.getElementById(id), v = document.getElementById(valId);
+        if (!s || !v) return;
+        v.textContent = s.value;
+        s.addEventListener('input', function() { v.textContent = this.value; });
+      }
+      bindSlider('svmC','svmCVal'); bindSlider('svmGamma','svmGammaVal'); bindSlider('dtDepth','dtDepthVal'); bindSlider('dtMinLeaf','dtMinLeafVal'); bindSlider('rfTrees','rfTreesVal');
+      bindSlider('lrC','lrCVal'); bindSlider('nbAlpha','nbAlphaVal');
+      if (rfTrees) rfTrees.addEventListener('input', function() { updateRfViz(this.value); });
+      if (dtDepth) dtDepth.addEventListener('input', function() { updateDtDepthLabel(this.value); });
+      if (dtMinLeaf) dtMinLeaf.addEventListener('input', function() { updateDtMinLeafLabel(this.value); });
+      if (svmC) svmC.addEventListener('input', updateSvmParamsLabel);
+      if (svmGamma) svmGamma.addEventListener('input', updateSvmParamsLabel);
+      document.getElementById('lrC') && document.getElementById('lrC').addEventListener('input', updateLrParamsLabel);
+      document.getElementById('nbAlpha') && document.getElementById('nbAlpha').addEventListener('input', updateNbParamsLabel);
+      if (svmKernelWrap) {
+        svmKernelWrap.querySelectorAll('.dropdown-option').forEach(function(opt) {
+          opt.addEventListener('click', function() {
+            setTimeout(updateSvmParamsLabel, 0);
+          });
+        });
+      }
+      updateKnnViz(knnK ? knnK.value : 5);
+      updateRfViz(rfTrees ? rfTrees.value : 100);
+      updateDtDepthLabel(dtDepth ? dtDepth.value : 5);
+      updateDtMinLeafLabel(dtMinLeaf ? dtMinLeaf.value : 2);
+      updateSvmParamsLabel(); updateLrParamsLabel(); updateNbParamsLabel();
+      function getCurrentModelId() {
+        var t = document.querySelector('.model-tab.active');
+        return t ? t.getAttribute('data-model') : 'knn';
+      }
+      function getCurrentModelLabel() {
+        var id = getCurrentModelId();
+        var k = knnK ? knnK.value : 5;
+        var c = document.getElementById('svmC'); var g = document.getElementById('svmGamma');
+        var depth = dtDepth ? dtDepth.value : 5; var leaf = dtMinLeaf ? dtMinLeaf.value : 2;
+        var n = rfTrees ? rfTrees.value : 100; var lrC = document.getElementById('lrC'); var nbA = document.getElementById('nbAlpha');
+        if (id === 'knn') return 'KNN (K=' + k + ')';
+        if (id === 'svm') return 'SVM (C=' + (c ? c.value : 1) + ', ' + getSvmKernelLabel() + ', \u03B3=' + (g ? g.value : 0.1) + ')';
+        if (id === 'dt') return 'Decision Tree (depth=' + depth + ', min_leaf=' + leaf + ')';
+        if (id === 'rf') return 'Random Forest (n=' + n + ')';
+        if (id === 'lr') return 'Logistic Reg. (C=' + (lrC ? lrC.value : 1) + ')';
+        if (id === 'nb') return 'Na\u00EFve Bayes (\u03B1=' + (nbA ? nbA.value : 1) + ')';
+        return id;
+      }
+      function getCurrentParams() {
+        var id = getCurrentModelId();
+        var p = {};
+        if (id === 'knn') { p.k = parseInt(knnK && knnK.value ? knnK.value : 5, 10); }
+        if (id === 'svm') {
+          p.C = parseFloat(document.getElementById('svmC') && document.getElementById('svmC').value || 1);
+          p.gamma = parseFloat(document.getElementById('svmGamma') && document.getElementById('svmGamma').value || 0.1);
+          p.kernel = getSvmKernelLabel().toLowerCase();
+          if (p.kernel === 'polynomial') p.kernel = 'polynomial';
+        }
+        if (id === 'dt') {
+          p.max_depth = parseInt(dtDepth && dtDepth.value ? dtDepth.value : 5, 10);
+          p.min_samples_leaf = parseInt(dtMinLeaf && dtMinLeaf.value ? dtMinLeaf.value : 2, 10);
+        }
+        if (id === 'rf') { p.n_estimators = parseInt(rfTrees && rfTrees.value ? rfTrees.value : 100, 10); }
+        if (id === 'lr') { p.lrC = parseFloat(document.getElementById('lrC') && document.getElementById('lrC').value || 1); }
+        if (id === 'nb') { p.nbAlpha = parseFloat(document.getElementById('nbAlpha') && document.getElementById('nbAlpha').value || 1); }
+        return p;
+      }
+      var comparisonTbody = document.getElementById('comparisonTbody');
+      var trainModelBtn = document.getElementById('trainModelBtn');
+      document.getElementById('trainModelBtn').addEventListener('click', function() {
+        if (!comparisonTbody || !trainModelBtn) return;
+        var api = window.HealthAI_API;
+        if (!api || typeof api.trainModel !== 'function') {
+          var empty = comparisonTbody.querySelector('tr.comparison-empty');
+          if (empty) empty.remove();
+          var label = getCurrentModelLabel();
+          var row = document.createElement('tr');
+          row.innerHTML = '<td colspan="5" class="text-muted">API not loaded. Train uses pipeline data when backend is available.</td>';
+          comparisonTbody.appendChild(row);
+          return;
+        }
+        var label = getCurrentModelLabel();
+        var btnText = trainModelBtn.textContent;
+        trainModelBtn.disabled = true;
+        trainModelBtn.textContent = 'Training…';
+        api.trainModel(getCurrentModelId(), getCurrentParams())
+          .then(function(res) {
+            var empty = comparisonTbody.querySelector('tr.comparison-empty');
+            if (empty) empty.remove();
+            var m = res.metrics || {};
+            var sensClass = (m.sensitivity || 0) < 65 ? ' delta warn' : '';
+            var row = document.createElement('tr');
+            row.innerHTML = '<td>' + label + '</td><td>' + (m.accuracy != null ? m.accuracy + '%' : '—') + '</td><td class="' + sensClass + '">' + (m.sensitivity != null ? m.sensitivity + '%' : '—') + '</td><td>' + (m.specificity != null ? m.specificity + '%' : '—') + '</td><td>' + (m.auc != null ? m.auc : '—') + '</td>';
+            comparisonTbody.appendChild(row);
+          })
+          .catch(function(err) {
+            var empty = comparisonTbody.querySelector('tr.comparison-empty');
+            if (empty) empty.remove();
+            var row = document.createElement('tr');
+            row.innerHTML = '<td colspan="5" class="text-muted">Training failed: ' + (err && err.message ? err.message : 'Unknown error') + '</td>';
+            comparisonTbody.appendChild(row);
+          })
+          .then(function() {
+            trainModelBtn.disabled = false;
+            trainModelBtn.textContent = btnText;
+          });
+      });
+    })();
+  </script>
+</body>
+</html>

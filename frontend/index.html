@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en" data-theme="nature">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Step 1 — Clinical Context · HEALTH-AI ML Tool</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <nav class="nav" role="navigation" aria-label="Main">
+    <div class="nav-brand">
+      <div class="nav-logo">H</div>
+      <div>
+        <div class="nav-title">HEALTH-AI · ML Learning Tool</div>
+        <div class="nav-subtitle">Erasmus+ KA220-HED · For Healthcare Professionals</div>
+      </div>
+    </div>
+    <div class="nav-right">
+      <div class="nav-chip" id="domainBtn"><span class="nav-chip-dot"></span> Domain: <b id="domainLabel">Cardiology</b> ▾</div>
+      <button class="nav-btn" id="openA11yBtn" aria-label="Open accessibility options" style="display:flex;align-items:center;gap:6px;border:none;background:transparent;"><span class="a11y-nav-icon" aria-hidden="true"></span> Accessibility</button>
+      <select class="theme-selector" id="themeSelector" aria-label="Choose colour theme">
+        <option value="nature">Default (Green)</option>
+        <option value="light">Light Theme</option>
+        <option value="dark">Aubergine (Dark)</option>
+        <option value="neon">Neon Night</option>
+      </select>
+      <button class="nav-btn" id="resetAll">↺ Reset</button>
+      <a href="help.html" class="nav-btn">? Help</a>
+    </div>
+  </nav>
+
+  <main id="main-content" class="wrap">
+    <div class="domain-scroll-wrapper" role="region" aria-label="Clinical domain selection">
+      <div class="domain-bar" id="domainBar">
+        <div class="domain-pill" data-domain="Cardiology" role="button" tabindex="0">Cardiology</div>
+        <div class="domain-pill" data-domain="Radiology" role="button" tabindex="0">Radiology</div>
+        <div class="domain-pill" data-domain="Nephrology" role="button" tabindex="0">Nephrology</div>
+        <div class="domain-pill" data-domain="Oncology" role="button" tabindex="0">Oncology</div>
+        <div class="domain-pill" data-domain="Neurology" role="button" tabindex="0">Neurology</div>
+        <div class="domain-pill" data-domain="Endocrinology" role="button" tabindex="0">Endocrinology</div>
+        <div class="domain-pill" data-domain="Hepatology" role="button" tabindex="0">Hepatology</div>
+        <div class="domain-pill" data-domain="Mental Health" role="button" tabindex="0">Mental Health</div>
+        <div class="domain-pill" data-domain="Pulmonology" role="button" tabindex="0">Pulmonology</div>
+        <div class="domain-pill" data-domain="Haematology — Anaemia" role="button" tabindex="0">Haematology — Anaemia</div>
+        <div class="domain-pill" data-domain="Dermatology" role="button" tabindex="0">Dermatology</div>
+        <div class="domain-pill" data-domain="Ophthalmology" role="button" tabindex="0">Ophthalmology</div>
+        <div class="domain-pill" data-domain="Orthopaedics" role="button" tabindex="0">Orthopaedics</div>
+        <div class="domain-pill" data-domain="ICU / Sepsis" role="button" tabindex="0">ICU / Sepsis</div>
+        <div class="domain-pill" data-domain="Obstetrics — Fetal Health" role="button" tabindex="0">Obstetrics — Fetal Health</div>
+        <div class="domain-pill" data-domain="Cardiology — Arrhythmia" role="button" tabindex="0">Cardiology — Arrhythmia</div>
+        <div class="domain-pill" data-domain="Oncology — Cervical" role="button" tabindex="0">Oncology — Cervical</div>
+        <div class="domain-pill" data-domain="Thyroid / Endocrinology" role="button" tabindex="0">Thyroid / Endocrinology</div>
+        <div class="domain-pill" data-domain="Pharmacy" role="button" tabindex="0">Pharmacy</div>
+        <div class="domain-pill" data-domain="Cardiology — Stroke" role="button" tabindex="0">Cardiology — Stroke</div>
+      </div>
+    </div>
+
+    <div class="stepper" role="navigation" aria-label="Pipeline steps">
+      <a href="index.html" class="step-btn active" data-step="1" aria-current="step"><div class="step-num"><span>1</span></div><div class="step-label"><b>Clinical Context</b><small>Use case &amp; goals</small></div></a>
+      <a href="step2.html" class="step-btn" data-step="2"><div class="step-num"><span>2</span></div><div class="step-label"><b>Data Exploration</b><small>Upload &amp; understand</small></div></a>
+      <a href="step3.html" class="step-btn" data-step="3"><div class="step-num"><span>3</span></div><div class="step-label"><b>Data Preparation</b><small>Clean &amp; split data</small></div></a>
+      <a href="step4.html" class="step-btn" data-step="4"><div class="step-num"><span>4</span></div><div class="step-label"><b>Model &amp; Parameters</b><small>Select &amp; tune</small></div></a>
+      <a href="step5.html" class="step-btn" data-step="5"><div class="step-num"><span>5</span></div><div class="step-label"><b>Results</b><small>Metrics &amp; matrix</small></div></a>
+      <a href="step6.html" class="step-btn" data-step="6"><div class="step-num"><span>6</span></div><div class="step-label"><b>Explainability</b><small>Why this prediction?</small></div></a>
+      <a href="step7.html" class="step-btn" data-step="7"><div class="step-num"><span>7</span></div><div class="step-label"><b>Ethics &amp; Bias</b><small>Fairness check</small></div></a>
+    </div>
+
+    <section class="screen active" id="step-1">
+      <div class="screen-header">
+        <div>
+          <span class="step-tag">STEP 1 OF 7</span>
+          <h2>Clinical Context &amp; Problem Definition</h2>
+          <p id="step1-desc">Before we look at any data, we define the clinical problem. In <b>Cardiology</b>, we want to predict which patients are most likely to be readmitted to hospital within 30 days after a heart failure discharge — so doctors can arrange follow-up care in advance.</p>
+        </div>
+        <div class="hdr-right">
+          <div style="font-size:11px;color:var(--text-muted);font-weight:600;">⏱ ~3 minutes</div>
+          <a href="step2.html" class="btn primary">Next Step →</a>
+        </div>
+      </div>
+      <div class="cols">
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="card">
+            <div class="card-title">Clinical Scenario</div>
+            <label class="lbl">Domain</label>
+            <div style="font-size:15px;font-weight:600;color:var(--text-primary);padding:8px 0;" id="step1-domain">Cardiology</div>
+            <label class="lbl">Clinical Question</label>
+            <div style="font-size:13px;color:var(--text-secondary);line-height:1.6;padding:10px 12px;background:var(--bg-subtle);border-radius:10px;border:1px solid var(--border-light);" id="step1-question">Will this patient be readmitted to hospital within 30 days of discharge following a heart failure episode?</div>
+            <label class="lbl">Why This Matters</label>
+            <div id="step1-why" style="font-size:13px;color:var(--text-secondary);line-height:1.6;">Around 30% of heart failure patients are readmitted within 30 days. Early identification allows nurses to arrange discharge follow-up calls and medication checks.</div>
+            <div class="banner warn">
+              <div class="banner-icon">⚠</div>
+              <div><b>What ML cannot do:</b> It cannot replace your clinical judgment. It can flag high-risk patients, but you make the final decision.</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <div class="card-title">What Will Be Produced in Each Step</div>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Step</th><th>What You Will Create</th><th>Plain English Meaning</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="tag info">1</span></td><td>Clinical Brief</td><td>The problem we are solving, and the safety rules</td></tr>
+                  <tr><td><span class="tag info">2</span></td><td>Data Profile</td><td>Understanding your patient dataset</td></tr>
+                  <tr><td><span class="tag info">3</span></td><td>Preprocessing Recipe</td><td>Cleaning and preparing data</td></tr>
+                  <tr><td><span class="tag info">4</span></td><td>Trained Model</td><td>A programme that has learned patterns from past patients</td></tr>
+                  <tr><td><span class="tag info">5</span></td><td>Evaluation Report</td><td>How accurately does the model predict?</td></tr>
+                  <tr><td><span class="tag info">6</span></td><td>Explanation</td><td>Why did the model flag a specific patient?</td></tr>
+                  <tr><td><span class="tag info">7</span></td><td>Ethics Checklist</td><td>Is the model fair for all patient groups?</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="banner good" style="margin-top:12px;">
+              <div class="banner-icon">✓</div>
+              <div><b>Remember:</b> A human doctor or nurse must always review the model's suggestions.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-footer">
+        <small>Step 1 / 7 · Clinical Context</small>
+        <a href="step2.html" class="btn primary">Next Step →</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="a11y-overlay" id="a11yOverlay">
+    <div class="a11y-box">
+      <div class="a11y-title-row">
+        <div class="a11y-title"><span class="a11y-nav-icon" aria-hidden="true"></span> Accessibility</div>
+        <button class="a11y-close" id="a11yCloseBtn">✕</button>
+      </div>
+      <div class="a11y-setting">
+        <div class="a11y-setting-title">Text Size</div>
+        <div class="a11y-toggle-group">
+          <button class="a11y-toggle-btn active" id="btnTextStandard">Standard</button>
+          <button class="a11y-toggle-btn" id="btnTextLarge">Large +</button>
+        </div>
+      </div>
+      <div class="a11y-setting">
+        <div class="a11y-setting-title">Contrast</div>
+        <div class="a11y-toggle-group">
+          <button class="a11y-toggle-btn active" id="btnContrastStandard">Standard</button>
+          <button class="a11y-toggle-btn" id="btnContrastHigh">Colorblind (High Contrast)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="custom-confirm-overlay" id="customConfirmOverlay">
+    <div class="custom-confirm-box">
+      <div class="custom-confirm-icon">⚠</div>
+      <div class="custom-confirm-title" id="customConfirmTitle">Are you sure?</div>
+      <div class="custom-confirm-message" id="customConfirmMessage">This action cannot be undone.</div>
+      <div class="custom-confirm-actions">
+        <button class="btn" id="customConfirmCancel">Cancel</button>
+        <button class="btn primary" id="customConfirmOk">Yes, proceed</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/shared.js"></script>
+</body>
+</html>

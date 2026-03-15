@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" data-theme="nature">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Step 5 — Results · HEALTH-AI ML Tool</title>
+  <script>
+    if (!localStorage.getItem('healthAI_step4Done')) { sessionStorage.setItem('healthAI_gateBlocked', '5'); window.location.replace('step4.html'); }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <nav class="nav" role="navigation" aria-label="Main">
+    <div class="nav-brand">
+      <div class="nav-logo">H</div>
+      <div><div class="nav-title">HEALTH-AI · ML Learning Tool</div><div class="nav-subtitle">Erasmus+ KA220-HED · For Healthcare Professionals</div></div>
+    </div>
+    <div class="nav-right">
+      <div class="nav-chip" id="domainBtn"><span class="nav-chip-dot"></span> Domain: <b id="domainLabel">Cardiology</b> ▾</div>
+      <button class="nav-btn" id="openA11yBtn" aria-label="Open accessibility options" style="display:flex;align-items:center;gap:6px;border:none;background:transparent;"><span class="a11y-nav-icon" aria-hidden="true"></span> Accessibility</button>
+      <select class="theme-selector" id="themeSelector" aria-label="Choose colour theme">
+        <option value="nature">Default (Green)</option>
+        <option value="light">Light Theme</option>
+        <option value="dark">Aubergine (Dark)</option>
+        <option value="neon">Neon Night</option>
+      </select>
+      <button class="nav-btn" id="resetAll">↺ Reset</button>
+      <a href="help.html" class="nav-btn">? Help</a>
+    </div>
+  </nav>
+
+  <main id="main-content" class="wrap">
+    <div class="domain-scroll-wrapper" role="region" aria-label="Clinical domain selection">
+      <div class="domain-bar" id="domainBar">
+        <div class="domain-pill" data-domain="Cardiology" role="button" tabindex="0">Cardiology</div>
+        <div class="domain-pill" data-domain="Radiology" role="button" tabindex="0">Radiology</div>
+        <div class="domain-pill" data-domain="Nephrology" role="button" tabindex="0">Nephrology</div>
+        <div class="domain-pill" data-domain="Oncology" role="button" tabindex="0">Oncology</div>
+        <div class="domain-pill" data-domain="Neurology" role="button" tabindex="0">Neurology</div>
+        <div class="domain-pill" data-domain="Endocrinology" role="button" tabindex="0">Endocrinology</div>
+        <div class="domain-pill" data-domain="Hepatology" role="button" tabindex="0">Hepatology</div>
+        <div class="domain-pill" data-domain="Mental Health" role="button" tabindex="0">Mental Health</div>
+        <div class="domain-pill" data-domain="Pulmonology" role="button" tabindex="0">Pulmonology</div>
+        <div class="domain-pill" data-domain="Haematology — Anaemia" role="button" tabindex="0">Haematology — Anaemia</div>
+        <div class="domain-pill" data-domain="Dermatology" role="button" tabindex="0">Dermatology</div>
+        <div class="domain-pill" data-domain="Ophthalmology" role="button" tabindex="0">Ophthalmology</div>
+        <div class="domain-pill" data-domain="Orthopaedics" role="button" tabindex="0">Orthopaedics</div>
+        <div class="domain-pill" data-domain="ICU / Sepsis" role="button" tabindex="0">ICU / Sepsis</div>
+        <div class="domain-pill" data-domain="Obstetrics — Fetal Health" role="button" tabindex="0">Obstetrics — Fetal Health</div>
+        <div class="domain-pill" data-domain="Cardiology — Arrhythmia" role="button" tabindex="0">Cardiology — Arrhythmia</div>
+        <div class="domain-pill" data-domain="Oncology — Cervical" role="button" tabindex="0">Oncology — Cervical</div>
+        <div class="domain-pill" data-domain="Thyroid / Endocrinology" role="button" tabindex="0">Thyroid / Endocrinology</div>
+        <div class="domain-pill" data-domain="Pharmacy" role="button" tabindex="0">Pharmacy</div>
+        <div class="domain-pill" data-domain="Cardiology — Stroke" role="button" tabindex="0">Cardiology — Stroke</div>
+      </div>
+    </div>
+
+    <div class="stepper" role="navigation" aria-label="Pipeline steps">
+      <a href="index.html" class="step-btn done" data-step="1"><div class="step-num"><span>1</span></div><div class="step-label"><b>Clinical Context</b><small>Use case &amp; goals</small></div></a>
+      <a href="step2.html" class="step-btn done" data-step="2"><div class="step-num"><span>2</span></div><div class="step-label"><b>Data Exploration</b><small>Upload &amp; understand</small></div></a>
+      <a href="step3.html" class="step-btn done" data-step="3"><div class="step-num"><span>3</span></div><div class="step-label"><b>Data Preparation</b><small>Clean &amp; split data</small></div></a>
+      <a href="step4.html" class="step-btn done" data-step="4"><div class="step-num"><span>4</span></div><div class="step-label"><b>Model &amp; Parameters</b><small>Select &amp; tune</small></div></a>
+      <a href="step5.html" class="step-btn active" data-step="5" aria-current="step"><div class="step-num"><span>5</span></div><div class="step-label"><b>Results</b><small>Metrics &amp; matrix</small></div></a>
+      <a href="step6.html" class="step-btn" data-step="6"><div class="step-num"><span>6</span></div><div class="step-label"><b>Explainability</b><small>Why this prediction?</small></div></a>
+      <a href="step7.html" class="step-btn" data-step="7"><div class="step-num"><span>7</span></div><div class="step-label"><b>Ethics &amp; Bias</b><small>Fairness check</small></div></a>
+    </div>
+
+    <section class="screen active" id="step-5">
+      <div class="screen-header">
+        <div>
+          <span class="step-tag">STEP 5 OF 7</span>
+          <h2>Results — How Well Does the Model Perform?</h2>
+          <p>Here we evaluate the model's predictions on the test patients it has never seen before. Accuracy alone is not enough — we examine sensitivity and specificity.</p>
+        </div>
+        <div class="hdr-right"><a href="step6.html" class="btn primary">Next Step →</a></div>
+      </div>
+      <div class="cols">
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="card">
+            <div class="card-title">Performance Metrics — KNN (K=5) on Test Patients</div>
+            <div class="kpis">
+              <div class="kpi"><div class="kpi-val">78%</div><div class="kpi-name">Accuracy</div><div class="kpi-note">Overall correct predictions</div></div>
+              <div class="kpi warn"><div class="kpi-val">62%</div><div class="kpi-name">Sensitivity ★</div><div class="kpi-note">Of patients who WERE readmitted, how many did we catch?</div></div>
+              <div class="kpi good"><div class="kpi-val">85%</div><div class="kpi-name">Specificity</div><div class="kpi-note">Of patients who were NOT readmitted, how many did we correctly call safe?</div></div>
+            </div>
+            <div class="banner bad" style="margin-top:12px;">
+              <div class="banner-icon">⚠</div>
+              <div><b>Low Sensitivity:</b> This model misses 38% of patients who will actually be readmitted. Consider trying a different model or parameters in Step 4.</div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="card">
+            <div class="card-title">Confusion Matrix</div>
+            <div class="cm-grid">
+              <div class="cm-corner"></div>
+              <div class="cm-col-hdr">Predicted: NOT Readmitted</div>
+              <div class="cm-col-hdr">Predicted: READMITTED</div>
+              <div class="cm-row-hdr" style="writing-mode:vertical-rl;transform:rotate(180deg);font-size:10px;">Actual: NOT Readmitted</div>
+              <div class="cm-cell cm-tn"><div class="cm-num">36</div><div class="cm-lbl">Correctly called safe</div></div>
+              <div class="cm-cell cm-fp"><div class="cm-num">5</div><div class="cm-lbl">False alarm</div></div>
+              <div class="cm-row-hdr" style="writing-mode:vertical-rl;transform:rotate(180deg);font-size:10px;">Actual: READMITTED</div>
+              <div class="cm-cell cm-fn"><div class="cm-num">8</div><div class="cm-lbl">Missed</div></div>
+              <div class="cm-cell cm-tp"><div class="cm-num">12</div><div class="cm-lbl">Correctly flagged high-risk</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-footer">
+        <small>Step 5 / 7 · Results</small>
+        <div style="display:flex;gap:8px;">
+          <a href="step4.html" class="btn">← Previous</a>
+          <a href="step6.html" class="btn primary">Next Step →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="a11y-overlay" id="a11yOverlay">
+    <div class="a11y-box">
+      <div class="a11y-title-row"><div class="a11y-title"><span class="a11y-nav-icon" aria-hidden="true"></span> Accessibility</div><button class="a11y-close" id="a11yCloseBtn">✕</button></div>
+      <div class="a11y-setting"><div class="a11y-setting-title">Text Size</div><div class="a11y-toggle-group"><button class="a11y-toggle-btn active" id="btnTextStandard">Standard</button><button class="a11y-toggle-btn" id="btnTextLarge">Large +</button></div></div>
+      <div class="a11y-setting"><div class="a11y-setting-title">Contrast</div><div class="a11y-toggle-group"><button class="a11y-toggle-btn active" id="btnContrastStandard">Standard</button><button class="a11y-toggle-btn" id="btnContrastHigh">Colorblind</button></div></div>
+    </div>
+  </div>
+  <div class="custom-confirm-overlay" id="customConfirmOverlay">
+    <div class="custom-confirm-box">
+      <div class="custom-confirm-icon">⚠</div>
+      <div class="custom-confirm-title" id="customConfirmTitle">Are you sure?</div>
+      <div class="custom-confirm-message" id="customConfirmMessage"></div>
+      <div class="custom-confirm-actions"><button class="btn" id="customConfirmCancel">Cancel</button><button class="btn primary" id="customConfirmOk">Yes, proceed</button></div>
+    </div>
+  </div>
+
+  <script src="js/shared.js"></script>
+</body>
+</html>

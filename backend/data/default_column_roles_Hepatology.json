@@ -1,0 +1,13 @@
+{
+  "Age": "number",
+  "Gender": "category",
+  "TB": "number",
+  "DB": "number",
+  "Alkphos": "number",
+  "Sgpt": "number",
+  "Sgot": "number",
+  "TP": "number",
+  "ALB": "number",
+  "A/G_Ratio": "number",
+  "Selector": "target"
+}

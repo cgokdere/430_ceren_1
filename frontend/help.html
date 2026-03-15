@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-theme="nature">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Help · HEALTH-AI ML Learning Tool</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .help-wrap { max-width: 720px; margin: 0 auto; padding: 24px 20px 48px; }
+    .help h2 { font-size: 1.25rem; margin: 28px 0 12px; color: var(--text-primary); border-bottom: 1px solid var(--border-light); padding-bottom: 8px; }
+    .help h2:first-of-type { margin-top: 0; }
+    .help p { margin: 0 0 12px; line-height: 1.6; color: var(--text-secondary); }
+    .help ul { margin: 0 0 16px; padding-left: 1.4em; color: var(--text-secondary); line-height: 1.6; }
+    .help .back-link { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 20px; color: var(--primary); font-weight: 600; text-decoration: none; }
+    .help .back-link:hover { text-decoration: underline; }
+    .help-step { background: var(--bg-subtle); border-radius: var(--radius-sm); padding: 12px 16px; margin-bottom: 12px; }
+    .help-step strong { color: var(--text-primary); }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <nav class="nav" role="navigation" aria-label="Main">
+    <div class="nav-brand">
+      <div class="nav-logo">H</div>
+      <div>
+        <div class="nav-title">HEALTH-AI · ML Learning Tool</div>
+        <div class="nav-subtitle">Erasmus+ KA220-HED · For Healthcare Professionals</div>
+      </div>
+    </div>
+    <div class="nav-right">
+      <a href="index.html" class="nav-btn">← Back to tool</a>
+      <button class="nav-btn" id="openA11yBtn" aria-label="Open accessibility options" style="display:flex;align-items:center;gap:6px;border:none;background:transparent;"><span class="a11y-nav-icon" aria-hidden="true"></span> Accessibility</button>
+      <select class="theme-selector" id="themeSelector" aria-label="Choose colour theme">
+        <option value="nature">Default (Green)</option>
+        <option value="light">Light Theme</option>
+        <option value="dark">Aubergine (Dark)</option>
+        <option value="neon">Neon Night</option>
+      </select>
+    </div>
+  </nav>
+
+  <main id="main-content" class="wrap">
+    <div class="help-wrap">
+      <a href="index.html" class="back-link">← Back to Step 1</a>
+      <div class="help">
+        <h1 style="font-size:1.5rem;margin:0 0 8px;">Help &amp; user guide</h1>
+        <p style="color:var(--text-muted);">How to use the HEALTH-AI ML Learning Tool — a short guide to the 7-step pipeline.</p>
+
+        <h2>Overview</h2>
+        <p>This tool guides you through building a simple machine learning model for a clinical prediction task. You choose a <strong>domain</strong> (e.g. Cardiology, Neurology), then follow seven steps: define the problem, explore data, prepare data, choose a model, view results, understand explainability, and check ethics and bias.</p>
+
+        <h2>The 7 steps</h2>
+        <div class="help-step"><strong>Step 1 — Clinical Context.</strong> Select your clinical domain and read why the prediction task matters. Use the domain chip in the nav or the pills to change domain.</div>
+        <div class="help-step"><strong>Step 2 — Data Exploration.</strong> Use the default dataset for your domain or upload your own CSV. Choose the target column (what to predict), then open the Column Mapper to assign roles (e.g. exclude Patient ID) and validate. The table and summary numbers update from your selection or uploaded file.</div>
+        <div class="help-step"><strong>Step 3 — Data Preparation.</strong> Set train/test split (e.g. 80% train), how to handle missing values (median, mode, or remove), normalisation (Z-score or Min-Max), and class imbalance (SMOTE, weights, or none). Click <strong>Apply Preparation Settings</strong> to see before/after statistics on the right.</div>
+        <div class="help-step"><strong>Step 4 — Model &amp; Parameters.</strong> Pick an algorithm (KNN, SVM, Decision Tree, Random Forest, Logistic Regression, Naïve Bayes) and adjust its parameters. The visualisation updates with your choices. Click <strong>Train Model</strong> to add the model to the comparison table with accuracy, sensitivity, specificity, and AUC.</div>
+        <div class="help-step"><strong>Step 5 — Results.</strong> Review metrics and the confusion matrix for your trained model(s).</div>
+        <div class="help-step"><strong>Step 6 — Explainability.</strong> See why the model made a given prediction (e.g. which features mattered).</div>
+        <div class="help-step"><strong>Step 7 — Ethics &amp; Bias.</strong> Check fairness and potential bias in the model.</div>
+
+        <h2>Tips</h2>
+        <ul>
+          <li>Steps are sequential: complete Step 1 before Step 2, and so on. The stepper shows which steps are done and which are locked.</li>
+          <li>Changing the <strong>domain</strong> updates default statistics and the “Why this matters” text. If you upload a CSV, the numbers come from your file.</li>
+          <li>Use <strong>Reset</strong> in the nav to clear progress and start over.</li>
+          <li>Use <strong>Accessibility</strong> to adjust text size and contrast.</li>
+        </ul>
+
+        <h2>Need more support?</h2>
+        <p>This tool is part of the Erasmus+ KA220-HED project for healthcare professionals. For project or technical support, contact your course or project coordinator.</p>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/shared.js"></script>
+  <script>
+    (function() {
+      var themeSelector = document.getElementById('themeSelector');
+      if (themeSelector) {
+        var saved = localStorage.getItem('healthAI_theme') || 'nature';
+        themeSelector.value = saved;
+        document.documentElement.setAttribute('data-theme', saved);
+        themeSelector.addEventListener('change', function() {
+          var v = this.value;
+          document.documentElement.setAttribute('data-theme', v);
+          localStorage.setItem('healthAI_theme', v);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

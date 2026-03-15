@@ -1,0 +1,8 @@
+{
+  "Image_Index": "ignore",
+  "Finding_Label": "target",
+  "Bbox_x": "number",
+  "Bbox_y": "number",
+  "Bbox_w": "number",
+  "Bbox_h": "number"
+}

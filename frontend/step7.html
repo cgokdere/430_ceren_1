@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-theme="nature">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Step 7 — Ethics & Bias · HEALTH-AI ML Tool</title>
+  <script>
+    if (!localStorage.getItem('healthAI_step6Done')) { sessionStorage.setItem('healthAI_gateBlocked', '7'); window.location.replace('step6.html'); }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <nav class="nav" role="navigation" aria-label="Main">
+    <div class="nav-brand">
+      <div class="nav-logo">H</div>
+      <div><div class="nav-title">HEALTH-AI · ML Learning Tool</div><div class="nav-subtitle">Erasmus+ KA220-HED · For Healthcare Professionals</div></div>
+    </div>
+    <div class="nav-right">
+      <div class="nav-chip" id="domainBtn"><span class="nav-chip-dot"></span> Domain: <b id="domainLabel">Cardiology</b> ▾</div>
+      <button class="nav-btn" id="openA11yBtn" aria-label="Open accessibility options" style="display:flex;align-items:center;gap:6px;border:none;background:transparent;"><span class="a11y-nav-icon" aria-hidden="true"></span> Accessibility</button>
+      <select class="theme-selector" id="themeSelector" aria-label="Choose colour theme">
+        <option value="nature">Default (Green)</option>
+        <option value="light">Light Theme</option>
+        <option value="dark">Aubergine (Dark)</option>
+        <option value="neon">Neon Night</option>
+      </select>
+      <button class="nav-btn" id="resetAll">↺ Reset</button>
+      <a href="help.html" class="nav-btn">? Help</a>
+    </div>
+  </nav>
+
+  <main id="main-content" class="wrap">
+    <div class="domain-scroll-wrapper" role="region" aria-label="Clinical domain selection">
+      <div class="domain-bar" id="domainBar">
+        <div class="domain-pill" data-domain="Cardiology" role="button" tabindex="0">Cardiology</div>
+        <div class="domain-pill" data-domain="Radiology" role="button" tabindex="0">Radiology</div>
+        <div class="domain-pill" data-domain="Nephrology" role="button" tabindex="0">Nephrology</div>
+        <div class="domain-pill" data-domain="Oncology" role="button" tabindex="0">Oncology</div>
+        <div class="domain-pill" data-domain="Neurology" role="button" tabindex="0">Neurology</div>
+        <div class="domain-pill" data-domain="Endocrinology" role="button" tabindex="0">Endocrinology</div>
+        <div class="domain-pill" data-domain="Hepatology" role="button" tabindex="0">Hepatology</div>
+        <div class="domain-pill" data-domain="Mental Health" role="button" tabindex="0">Mental Health</div>
+        <div class="domain-pill" data-domain="Pulmonology" role="button" tabindex="0">Pulmonology</div>
+        <div class="domain-pill" data-domain="Haematology — Anaemia" role="button" tabindex="0">Haematology — Anaemia</div>
+        <div class="domain-pill" data-domain="Dermatology" role="button" tabindex="0">Dermatology</div>
+        <div class="domain-pill" data-domain="Ophthalmology" role="button" tabindex="0">Ophthalmology</div>
+        <div class="domain-pill" data-domain="Orthopaedics" role="button" tabindex="0">Orthopaedics</div>
+        <div class="domain-pill" data-domain="ICU / Sepsis" role="button" tabindex="0">ICU / Sepsis</div>
+        <div class="domain-pill" data-domain="Obstetrics — Fetal Health" role="button" tabindex="0">Obstetrics — Fetal Health</div>
+        <div class="domain-pill" data-domain="Cardiology — Arrhythmia" role="button" tabindex="0">Cardiology — Arrhythmia</div>
+        <div class="domain-pill" data-domain="Oncology — Cervical" role="button" tabindex="0">Oncology — Cervical</div>
+        <div class="domain-pill" data-domain="Thyroid / Endocrinology" role="button" tabindex="0">Thyroid / Endocrinology</div>
+        <div class="domain-pill" data-domain="Pharmacy" role="button" tabindex="0">Pharmacy</div>
+        <div class="domain-pill" data-domain="Cardiology — Stroke" role="button" tabindex="0">Cardiology — Stroke</div>
+      </div>
+    </div>
+
+    <div class="stepper" role="navigation" aria-label="Pipeline steps">
+      <a href="index.html" class="step-btn done" data-step="1"><div class="step-num"><span>1</span></div><div class="step-label"><b>Clinical Context</b><small>Use case &amp; goals</small></div></a>
+      <a href="step2.html" class="step-btn done" data-step="2"><div class="step-num"><span>2</span></div><div class="step-label"><b>Data Exploration</b><small>Upload &amp; understand</small></div></a>
+      <a href="step3.html" class="step-btn done" data-step="3"><div class="step-num"><span>3</span></div><div class="step-label"><b>Data Preparation</b><small>Clean &amp; split data</small></div></a>
+      <a href="step4.html" class="step-btn done" data-step="4"><div class="step-num"><span>4</span></div><div class="step-label"><b>Model &amp; Parameters</b><small>Select &amp; tune</small></div></a>
+      <a href="step5.html" class="step-btn done" data-step="5"><div class="step-num"><span>5</span></div><div class="step-label"><b>Results</b><small>Metrics &amp; matrix</small></div></a>
+      <a href="step6.html" class="step-btn done" data-step="6"><div class="step-num"><span>6</span></div><div class="step-label"><b>Explainability</b><small>Why this prediction?</small></div></a>
+      <a href="step7.html" class="step-btn active" data-step="7" aria-current="step"><div class="step-num"><span>7</span></div><div class="step-label"><b>Ethics &amp; Bias</b><small>Fairness check</small></div></a>
+    </div>
+
+    <section class="screen active" id="step-7">
+      <div class="screen-header">
+        <div>
+          <span class="step-tag">STEP 7 OF 7</span>
+          <h2>Ethics &amp; Bias — Is This Model Fair for All Patients?</h2>
+          <p>Before any AI tool is used in a hospital, it must be checked for fairness across different patient groups.</p>
+        </div>
+        <div class="hdr-right">
+          <button class="btn teal" id="downloadSummaryBtn">📄 Download Summary Certificate</button>
+        </div>
+      </div>
+      <div class="cols wide">
+        <div class="grid2">
+          <div class="card">
+            <div class="card-title">Subgroup Performance — Is the Model Fair?</div>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Patient Group</th><th>Accuracy</th><th>Sensitivity</th><th>Specificity</th><th>Fairness</th></tr></thead>
+                <tbody>
+                  <tr><td>Male</td><td>81%</td><td class="delta good">67%</td><td>88%</td><td><span class="tag good">OK</span></td></tr>
+                  <tr><td>Female</td><td>73%</td><td class="delta bad">41%</td><td>83%</td><td><span class="tag bad">⚠ Review Needed</span></td></tr>
+                  <tr><td>Age 18–60</td><td>80%</td><td class="delta good">65%</td><td>87%</td><td><span class="tag good">OK</span></td></tr>
+                  <tr><td>Age 76+</td><td>71%</td><td class="delta bad">39%</td><td>80%</td><td><span class="tag bad">⚠ Review Needed</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="banner bad" style="margin-top:10px;">
+              <div class="banner-icon">🚨</div>
+              <div><b>Bias Detected:</b> Sensitivity for female patients (41%) is 26 percentage points lower than for male patients (67%). This model should NOT be deployed until this gap is addressed.</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">EU AI Act Compliance Checklist</div>
+            <div class="checklist" id="euChecklist">
+              <div class="check-item checked" onclick="this.classList.toggle('checked');this.querySelector('.check-box').textContent=this.classList.contains('checked')?'✓':'';">
+                <div class="check-box">✓</div>
+                <div class="check-text"><b>Model is explainable</b><small>Step 6 implemented feature importance and per-patient explanations</small></div>
+              </div>
+              <div class="check-item checked" onclick="this.classList.toggle('checked');this.querySelector('.check-box').textContent=this.classList.contains('checked')?'✓':'';">
+                <div class="check-box">✓</div>
+                <div class="check-text"><b>Training data is documented</b><small>Dataset source, size, time period recorded</small></div>
+              </div>
+              <div class="check-item" onclick="this.classList.toggle('checked');this.querySelector('.check-box').textContent=this.classList.contains('checked')?'✓':'';">
+                <div class="check-box"></div>
+                <div class="check-text"><b>Subgroup bias audit completed</b><small>Performance gaps must be addressed before deployment</small></div>
+              </div>
+              <div class="check-item" onclick="this.classList.toggle('checked');this.querySelector('.check-box').textContent=this.classList.contains('checked')?'✓':'';">
+                <div class="check-box"></div>
+                <div class="check-text"><b>Human oversight plan defined</b><small>A qualified clinician must review all high-risk flags</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="banner good" style="margin-top:14px;">
+          <div class="banner-icon">✓</div>
+          <div><b>Congratulations — you have completed all 7 steps.</b> Download your Summary Certificate to document what you built.</div>
+        </div>
+      </div>
+      <div class="screen-footer">
+        <small>Step 7 / 7 · Ethics &amp; Bias</small>
+        <div style="display:flex;gap:8px;">
+          <a href="step6.html" class="btn">← Previous</a>
+          <button class="btn teal" id="downloadSummaryBtnFooter">📄 Download Summary Certificate</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="a11y-overlay" id="a11yOverlay">
+    <div class="a11y-box">
+      <div class="a11y-title-row"><div class="a11y-title"><span class="a11y-nav-icon" aria-hidden="true"></span> Accessibility</div><button class="a11y-close" id="a11yCloseBtn">✕</button></div>
+      <div class="a11y-setting"><div class="a11y-setting-title">Text Size</div><div class="a11y-toggle-group"><button class="a11y-toggle-btn active" id="btnTextStandard">Standard</button><button class="a11y-toggle-btn" id="btnTextLarge">Large +</button></div></div>
+      <div class="a11y-setting"><div class="a11y-setting-title">Contrast</div><div class="a11y-toggle-group"><button class="a11y-toggle-btn active" id="btnContrastStandard">Standard</button><button class="a11y-toggle-btn" id="btnContrastHigh">Colorblind</button></div></div>
+    </div>
+  </div>
+  <div class="custom-confirm-overlay" id="customConfirmOverlay">
+    <div class="custom-confirm-box">
+      <div class="custom-confirm-icon">⚠</div>
+      <div class="custom-confirm-title" id="customConfirmTitle">Are you sure?</div>
+      <div class="custom-confirm-message" id="customConfirmMessage"></div>
+      <div class="custom-confirm-actions"><button class="btn" id="customConfirmCancel">Cancel</button><button class="btn primary" id="customConfirmOk">Yes, proceed</button></div>
+    </div>
+  </div>
+
+  <script src="js/shared.js"></script>
+  <script>
+    function downloadCertificate() {
+      var html = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Health-AI Summary Certificate</title></head><body style="font-family:sans-serif;padding:40px;"><h1>Health-AI ML Learning Tool — Summary Certificate</h1><p>This certificate documents your completion of the 7-step pipeline. For educational purposes. Not for clinical decision-making without qualified professional review.</p><p>Date: ' + new Date().toLocaleDateString() + '</p></body></html>';
+      var blob = new Blob([html], { type: 'text/html' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'HealthAI-Summary-Certificate.html';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+    document.getElementById('downloadSummaryBtn')?.addEventListener('click', downloadCertificate);
+    document.getElementById('downloadSummaryBtnFooter')?.addEventListener('click', downloadCertificate);
+  </script>
+</body>
+</html>
