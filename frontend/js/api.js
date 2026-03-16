@@ -72,6 +72,17 @@
       });
   }
 
+  /** Seçilen target sütununa göre class dağılımı (kenar paneli sayıları). */
+  function getTargetColumnStats(targetColumn) {
+    return fetch(API_BASE + '/api/session/target-column-stats', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ target_column: targetColumn || '' }),
+    })
+      .then(function (r) { return r.ok ? r.json() : {}; })
+      .catch(function () { return {}; });
+  }
+
   function trainModel(model, params) {
     return fetch(API_BASE + '/api/model/train', {
       method: 'POST',
@@ -89,6 +100,7 @@
     getDomainContext: getDomainContext,
     uploadCsv: uploadCsv,
     useDefaultDataset: useDefaultDataset,
+    getTargetColumnStats: getTargetColumnStats,
     prepareStats: prepareStats,
     saveMapping: saveMapping,
     getSchemaOk: getSchemaOk,

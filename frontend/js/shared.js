@@ -16,6 +16,7 @@
   const STORAGE_STEP6_DONE = 'healthAI_step6Done';
   const STORAGE_DATASET_STATS = 'healthAI_datasetStats';
   const STORAGE_STEP2_DATASOURCE = 'healthAI_step2DataSource';
+  const STORAGE_COLUMN_ROLES = 'healthAI_column_roles';
 
   const domainData = {
     'Cardiology': 'Will this patient be readmitted to hospital within 30 days of discharge following a heart failure episode?',
@@ -168,7 +169,7 @@
         var v = btn.getAttribute('data-value');
         sel.value = v;
         document.documentElement.setAttribute('data-theme', v);
-        try { localStorage.setItem(STORAGE_THEME, v); } catch (_) {}
+        try { localStorage.setItem(STORAGE_THEME, v); } catch (_) { }
         sel.dispatchEvent(new Event('change', { bubbles: true }));
         setTriggerText();
         updateSelected();
@@ -247,6 +248,40 @@
   function activateDomain(d) {
     const prev = document.getElementById('domainLabel')?.textContent || currentDomain;
     if (d === prev) return;
+    var onStep2 = document.getElementById('kpiPatients');
+    var dataSource = localStorage.getItem(STORAGE_STEP2_DATASOURCE) || '';
+    if (onStep2 && dataSource === 'default') {
+      localStorage.setItem(STORAGE_DOMAIN, d);
+      if (domainLabel) domainLabel.textContent = d;
+      document.querySelectorAll('.domain-pill').forEach(function (p) {
+        p.classList.toggle('active', p.dataset.domain === d);
+      });
+      if (window.HealthAI_API && typeof window.HealthAI_API.useDefaultDataset === 'function') {
+        window.HealthAI_API.useDefaultDataset(d).then(function (meta) {
+          if (window.storeMeta) window.storeMeta(meta, 'default');
+          if (window.updateStep2Stats) {
+            var def = window.defaultStatsByDomain && window.defaultStatsByDomain[d];
+            window.updateStep2Stats({
+              patients: meta.rows,
+              columns: meta.columns,
+              missing_pct: meta.overall_missing_pct != null ? meta.overall_missing_pct : (def && def.missing_pct),
+              class_positive_pct: def && def.class_positive_pct != null ? def.class_positive_pct : 33,
+              class_negative_pct: def && def.class_negative_pct != null ? def.class_negative_pct : 67,
+              positive_label: def && def.positive_label || 'Readmitted',
+              negative_label: def && def.negative_label || 'Not Readmitted'
+            });
+          }
+          if (window.updateMeasurementsTable) window.updateMeasurementsTable(meta);
+          if (window.fillMapperTableFromMeta) window.fillMapperTableFromMeta(meta);
+          if (meta.default_target && window.HealthAI_API.getTargetColumnStats && window.updateStep2Stats) {
+            window.HealthAI_API.getTargetColumnStats(meta.default_target).then(function (stats) {
+              if (stats && Object.keys(stats).length && window.updateStep2Stats) window.updateStep2Stats(stats);
+            });
+          }
+        }).catch(function () { });
+      }
+      return;
+    }
     window.elegantConfirm(
       'Switch Clinical Domain?',
       'Are you sure you want to switch the domain to ' + d + '? This will reset your progress and return you to Step 1.',
@@ -364,7 +399,7 @@
       e.preventDefault();
       var step = parseInt(link.getAttribute('data-step'), 10);
       if (window.elegantConfirm) {
-        window.elegantConfirm('Step locked', 'Please complete step ' + (step - 1) + ' before opening step ' + step + '.', function () {});
+        window.elegantConfirm('Step locked', 'Please complete step ' + (step - 1) + ' before opening step ' + step + '.', function () { });
       } else {
         alert('Please complete step ' + (step - 1) + ' first.');
       }
@@ -372,11 +407,11 @@
   }, true);
   var path = (window.location.pathname || '').toLowerCase();
   if (path.indexOf('step4') !== -1) {
-    if (!localStorage.getItem(STORAGE_STEP3_DONE)) { sessionStorage.setItem('healthAI_gateBlocked', '4'); window.location.href = 'step3.html'; } else { try { localStorage.setItem(STORAGE_STEP4_DONE, '1'); } catch (_) {} }
+    if (!localStorage.getItem(STORAGE_STEP3_DONE)) { sessionStorage.setItem('healthAI_gateBlocked', '4'); window.location.href = 'step3.html'; } else { try { localStorage.setItem(STORAGE_STEP4_DONE, '1'); } catch (_) { } }
   } else if (path.indexOf('step5') !== -1) {
-    if (!localStorage.getItem(STORAGE_STEP4_DONE)) { sessionStorage.setItem('healthAI_gateBlocked', '5'); window.location.href = 'step4.html'; } else { try { localStorage.setItem(STORAGE_STEP5_DONE, '1'); } catch (_) {} }
+    if (!localStorage.getItem(STORAGE_STEP4_DONE)) { sessionStorage.setItem('healthAI_gateBlocked', '5'); window.location.href = 'step4.html'; } else { try { localStorage.setItem(STORAGE_STEP5_DONE, '1'); } catch (_) { } }
   } else if (path.indexOf('step6') !== -1) {
-    if (!localStorage.getItem(STORAGE_STEP5_DONE)) { sessionStorage.setItem('healthAI_gateBlocked', '6'); window.location.href = 'step5.html'; } else { try { localStorage.setItem(STORAGE_STEP6_DONE, '1'); } catch (_) {} }
+    if (!localStorage.getItem(STORAGE_STEP5_DONE)) { sessionStorage.setItem('healthAI_gateBlocked', '6'); window.location.href = 'step5.html'; } else { try { localStorage.setItem(STORAGE_STEP6_DONE, '1'); } catch (_) { } }
   } else if (path.indexOf('step7') !== -1) {
     if (!localStorage.getItem(STORAGE_STEP6_DONE)) { sessionStorage.setItem('healthAI_gateBlocked', '7'); window.location.href = 'step6.html'; }
   }
@@ -441,10 +476,74 @@
     });
     return out;
   }
+  function setTargetColumn(columnName) {
+    var pageWrap = document.getElementById('targetColPageDropdown');
+    var mapperWrap = document.getElementById('targetColDropdown');
+    if (pageWrap) {
+      var t = pageWrap.querySelector('.dropdown-trigger-text');
+      if (t) t.textContent = columnName || '—';
+      pageWrap.querySelectorAll('.dropdown-option').forEach(function (o) {
+        o.classList.toggle('selected', (o.getAttribute('data-value') || o.textContent) === columnName);
+      });
+    }
+    if (mapperWrap) {
+      var t = mapperWrap.querySelector('.dropdown-trigger-text');
+      if (t) t.textContent = columnName || '—';
+      mapperWrap.querySelectorAll('.dropdown-option').forEach(function (o) {
+        o.classList.toggle('selected', (o.getAttribute('data-value') || o.textContent) === columnName);
+      });
+    }
+    if (mapBack) {
+      var roleLabels = { target: 'Target (what we predict)', number: 'Number (measurement)', category: 'Category', ignore: 'Ignore' };
+      mapBack.querySelectorAll('.role-pill').forEach(function (pill) {
+        var col = pill.getAttribute('data-column');
+        var textEl = pill.querySelector('.role-pill-text');
+
+        if (col === columnName) {
+          pill.setAttribute('data-role', 'target');
+          if (textEl) textEl.textContent = roleLabels['target'];
+        } else if (pill.getAttribute('data-role') === 'target') {
+          // If this was the target but isn't anymore, revert to number OR ignore depending on type
+          var isNumeric = true;
+          if (window.healthAI_colRecs && window.healthAI_colRecs[col]) {
+            isNumeric = window.healthAI_colRecs[col].numeric;
+          }
+          var fallbackRole = isNumeric ? 'number' : 'ignore';
+
+          pill.setAttribute('data-role', fallbackRole);
+          if (textEl) textEl.textContent = roleLabels[fallbackRole];
+        }
+      });
+      // Optionally sync to localStorage immediately so that if they close and reopen, it's saved.
+      // But the user has to click "Save Mapping". So we just update the DOM.
+    }
+    // Target değişince kenar bölümündeki sayıları (class balance vb.) seçilen sütuna göre güncelle
+    if (columnName && document.getElementById('kpiPatients') && window.HealthAI_API && typeof window.HealthAI_API.getTargetColumnStats === 'function' && window.updateStep2Stats) {
+      window.HealthAI_API.getTargetColumnStats(columnName).then(function (stats) {
+        if (stats && Object.keys(stats).length && window.updateStep2Stats) window.updateStep2Stats(stats);
+      });
+    }
+
+    // Hedef sütun değiştiğinde şemanın tekrar doğrulanması ve kaydedilmesi gerekir
+    if (typeof window.invalidateSchema === 'function') {
+      window.invalidateSchema();
+    } else {
+      localStorage.removeItem(STORAGE_SCHEMA);
+      var sb = document.getElementById('schemaBanner');
+      if (sb) {
+        sb.className = 'banner warn';
+        sb.innerHTML = '<div class="banner-icon">⚠</div><div><b>Action needed:</b> Target column changed. Open the Column Mapper, validate the schema, and save before continuing to Step 3.</div>';
+      }
+      var dot = document.getElementById('schDot'); if (dot) dot.className = 's-pill-dot bad';
+      var st = document.getElementById('schStatus'); if (st) st.textContent = 'Needs review';
+    }
+  }
+
   function fillMapperTableFromMeta(meta) {
     var tbody = document.getElementById('mapperTbody');
     var headers = (meta && (meta.column_names || meta.headers)) ? (meta.column_names || meta.headers) : [];
     if (!tbody || headers.length === 0) return;
+    var pageWrap = document.getElementById('targetColPageDropdown');
     var roleLabels = { target: 'Target (what we predict)', number: 'Number (measurement)', category: 'Category', ignore: 'Ignore' };
     var dtypes = (meta && meta.dtypes) ? meta.dtypes : {};
     function isNumericDtype(dtypeStr) {
@@ -452,27 +551,76 @@
       var s = String(dtypeStr).toLowerCase();
       return s.indexOf('int') !== -1 || s.indexOf('float') !== -1;
     }
+    var defaultTarget = meta.default_target;
     var targetCol = null;
-    for (var i = 0; i < headers.length; i++) {
-      var n = (headers[i] || '').toLowerCase();
-      if (n.indexOf('readmit') !== -1 || n.indexOf('30d') !== -1 || n === 'target' || n.indexOf('outcome') !== -1) { targetCol = headers[i]; break; }
+    var savedRolesObj = null;
+    try {
+      var savedRoles = localStorage.getItem(STORAGE_COLUMN_ROLES);
+      if (savedRoles) {
+        savedRolesObj = JSON.parse(savedRoles);
+        for (var col in savedRolesObj) { if (savedRolesObj[col] === 'target' && headers.indexOf(col) !== -1) { targetCol = col; break; } }
+      }
+    } catch (_) { }
+    if (!targetCol && defaultTarget && headers.indexOf(defaultTarget) !== -1) targetCol = defaultTarget;
+    if (!targetCol && pageWrap) {
+      var existingTarget = null;
+      var existingText = pageWrap.querySelector('.dropdown-trigger-text');
+      if (existingText && headers.indexOf(existingText.textContent.trim()) !== -1) existingTarget = existingText.textContent.trim();
+      targetCol = existingTarget;
+      if (!targetCol) {
+        for (var i = 0; i < headers.length; i++) {
+          var n = (headers[i] || '').toLowerCase();
+          if (n.indexOf('readmit') !== -1 || n.indexOf('30d') !== -1 || n === 'target' || n.indexOf('outcome') !== -1) { targetCol = headers[i]; break; }
+        }
+      }
+      if (!targetCol && headers.length) targetCol = headers[0];
     }
-    if (!targetCol && headers.length) targetCol = headers[0];
     var html = '';
+    window.healthAI_colRecs = {}; // Store recommendations for validation
+
     for (var j = 0; j < headers.length; j++) {
       var name = headers[j];
       var n = (name || '').toLowerCase();
-      var isId = n.indexOf('id') !== -1 || n === 'patient_id';
+      var isId = n.indexOf('id') !== -1 || n === 'patient_id' || n.indexOf('name') !== -1 || n.indexOf('guid') !== -1;
       var numeric = isNumericDtype(dtypes[name]);
+
+      var isRecommendedFeature = !isId;
+      var isRecommendedTarget = !isId && (n.indexOf('readmit') !== -1 || n.indexOf('mortality') !== -1 || n.indexOf('class') !== -1 || n.indexOf('target') !== -1 || n.indexOf('status') !== -1 || n.indexOf('label') !== -1 || n.indexOf('outcome') !== -1);
+
+      // If we don't have a clear target word, but it's not an ID, it could be a target, but IDs are strictly "Not Recommended"
+      window.healthAI_colRecs[name] = {
+        isId: isId,
+        recommendedTarget: !isId
+      };
+
       var role;
-      if (targetCol === name) role = 'target';
+      if (savedRolesObj && savedRolesObj[name] && ['target', 'number', 'category', 'ignore'].indexOf(savedRolesObj[name]) !== -1) role = savedRolesObj[name];
+      else if (targetCol === name) role = 'target';
       else if (isId || !numeric) role = 'ignore';
       else role = 'number';
-      var tag = isId ? '<span class="tag bad">Identifier-like</span>' : (numeric ? '<span class="tag good">Number</span>' : '<span class="tag warn">Text/Category</span>');
+
+      var tag = isId ? '<span class="tag bad">Not Recommended (ID/Text)</span>' : '<span class="tag good">Recommended</span>';
       var label = roleLabels[role] || role;
       html += '<tr><td>' + escapeHtml(name) + '</td><td>' + tag + '</td><td><div class="role-pill-wrap"><button type="button" class="role-pill" data-column="' + escapeHtml(name) + '" data-role="' + role + '" aria-haspopup="listbox" aria-expanded="false"><span class="role-pill-text">' + label + '</span><span class="role-pill-arrow">▾</span></button><div class="role-pill-menu" role="listbox"><button type="button" data-role="target">Target (what we predict)</button><button type="button" data-role="number">Number (measurement)</button><button type="button" data-role="category">Category</button><button type="button" data-role="ignore">Ignore</button></div></div></td></tr>';
     }
     tbody.innerHTML = html;
+    function addOption(panel, colName, isSelected, onSelect) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'dropdown-option' + (isSelected ? ' selected' : '');
+      btn.setAttribute('data-value', colName);
+      btn.setAttribute('data-label', colName);
+
+      var recStatus = window.healthAI_colRecs[colName] && !window.healthAI_colRecs[colName].recommendedTarget ? ' ❌' : '';
+      btn.textContent = colName + recStatus;
+
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        onSelect(colName);
+      });
+      panel.appendChild(btn);
+    }
     var targetWrap = document.getElementById('targetColDropdown');
     if (targetWrap) {
       var triggerText = targetWrap.querySelector('.dropdown-trigger-text');
@@ -482,30 +630,37 @@
       if (panel) {
         panel.innerHTML = '';
         headers.forEach(function (h) {
-          var btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'dropdown-option' + (h === targetCol ? ' selected' : '');
-          btn.setAttribute('data-value', h);
-          btn.setAttribute('data-label', h);
-          btn.textContent = h;
-          btn.addEventListener('click', function () {
-            if (triggerText) triggerText.textContent = h;
-            panel.querySelectorAll('.dropdown-option').forEach(function (o) { o.classList.remove('selected'); });
-            btn.classList.add('selected');
+          addOption(panel, h, h === targetCol, function (chosen) {
+            setTargetColumn(chosen);
+            if (triggerText) triggerText.textContent = chosen;
+            panel.querySelectorAll('.dropdown-option').forEach(function (o) { o.classList.toggle('selected', (o.getAttribute('data-value')) === chosen); });
             targetWrap.classList.remove('open');
             if (trigger) trigger.setAttribute('aria-expanded', 'false');
           });
-          panel.appendChild(btn);
         });
       }
     }
+    if (pageWrap) {
+      var pageTriggerText = pageWrap.querySelector('.dropdown-trigger-text');
+      var pagePanel = pageWrap.querySelector('.dropdown-panel');
+      var pageTrigger = pageWrap.querySelector('.dropdown-trigger');
+      if (pageTriggerText) pageTriggerText.textContent = targetCol || '—';
+      if (pagePanel) {
+        pagePanel.innerHTML = '';
+        headers.forEach(function (h) {
+          addOption(pagePanel, h, h === targetCol, function (chosen) {
+            setTargetColumn(chosen);
+            pageWrap.classList.remove('open');
+            if (pageTrigger) pageTrigger.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+    }
+    if (targetCol && typeof updateMeasurementsTable === 'function') updateMeasurementsTable(meta, targetCol);
   }
+  window.fillMapperTableFromMeta = fillMapperTableFromMeta;
   document.getElementById('openMapper')?.addEventListener('click', function () {
     if (mapBack) {
-      try {
-        var meta = localStorage.getItem(STORAGE_CSV_META);
-        if (meta) fillMapperTableFromMeta(JSON.parse(meta));
-      } catch (_) {}
       mapBack.classList.add('open');
     }
   });
@@ -516,11 +671,24 @@
 
   let schemaValidated = false;
   document.getElementById('validateSchema')?.addEventListener('click', function () {
+    const roles = getColumnRolesFromMapper();
+    var targetColName = null;
+    for (var k in roles) { if (roles[k] === 'target') { targetColName = k; break; } }
+
+    const mb = document.getElementById('mapBanner');
+
+    if (targetColName && window.healthAI_colRecs && window.healthAI_colRecs[targetColName] && !window.healthAI_colRecs[targetColName].recommendedTarget) {
+      schemaValidated = false;
+      const dot = document.getElementById('schDot'); if (dot) dot.className = 's-pill-dot bad';
+      const st = document.getElementById('schStatus'); if (st) st.textContent = 'Invalid Target';
+      if (mb) { mb.className = 'banner bad'; mb.innerHTML = '<div class="banner-icon">🚫</div><div><b>Validation Failed:</b> The selected Target Column (' + escapeHtml(targetColName) + ') is Not Recommended (e.g. it is an Identifier or has too many unique values). Please select a different Target.</div>'; }
+      return;
+    }
+
     schemaValidated = true;
     const dot = document.getElementById('schDot'); if (dot) dot.className = 's-pill-dot ok';
     const st = document.getElementById('schStatus'); if (st) st.textContent = 'Valid';
-    const mb = document.getElementById('mapBanner');
-    if (mb) { mb.className = 'banner good'; mb.innerHTML = '<div class="banner-icon">✓</div><div><b>Valid:</b> Target is binary, no missing values, identifier excluded.</div>'; }
+    if (mb) { mb.className = 'banner good'; mb.innerHTML = '<div class="banner-icon">✓</div><div><b>Valid:</b> Target is appropriate, no missing values, identifier excluded.</div>'; }
   });
 
   function markSchemaSaved() {
@@ -535,14 +703,27 @@
       return;
     }
     var column_roles = getColumnRolesFromMapper();
+    var updateSideTableAndBanner = function () {
+      try {
+        var metaStr = localStorage.getItem(STORAGE_CSV_META);
+        if (metaStr && typeof updateMeasurementsTable === 'function') {
+          var tgt = null;
+          for (var k in column_roles) { if (column_roles[k] === 'target') { tgt = k; break; } }
+          updateMeasurementsTable(JSON.parse(metaStr), tgt);
+        }
+      } catch (_) { }
+      const sb = document.getElementById('schemaBanner');
+      if (sb) {
+        sb.className = 'banner good';
+        sb.innerHTML = '<div class="banner-icon">✓</div><div><b>Mapping saved.</b> You can change the target or roles and save again. You can now proceed to Step 3.</div>';
+      }
+    };
+
     if (window.HealthAI_API && typeof window.HealthAI_API.saveMapping === 'function') {
       window.HealthAI_API.saveMapping(column_roles).then(function () {
         localStorage.setItem(STORAGE_SCHEMA, '1');
-        const sb = document.getElementById('schemaBanner');
-        if (sb) {
-          sb.className = 'banner good';
-          sb.innerHTML = '<div class="banner-icon">✓</div><div><b>Mapping saved.</b> You can now proceed to Step 3.</div>';
-        }
+        try { localStorage.setItem(STORAGE_COLUMN_ROLES, JSON.stringify(column_roles)); } catch (_) { }
+        updateSideTableAndBanner();
       }).catch(function (err) {
         if (mb) {
           mb.className = 'banner bad';
@@ -551,11 +732,8 @@
       });
     } else {
       localStorage.setItem(STORAGE_SCHEMA, '1');
-      const sb = document.getElementById('schemaBanner');
-      if (sb) {
-        sb.className = 'banner good';
-        sb.innerHTML = '<div class="banner-icon">✓</div><div><b>Mapping saved.</b> You can now proceed to Step 3.</div>';
-      }
+      try { localStorage.setItem(STORAGE_COLUMN_ROLES, JSON.stringify(column_roles)); } catch (_) { }
+      updateSideTableAndBanner();
     }
   }
   document.getElementById('saveMapping')?.addEventListener('click', markSchemaSaved);
@@ -643,6 +821,7 @@
           p.setAttribute('aria-expanded', 'false');
           var menu = wrap.querySelector('.role-pill-menu');
           if (menu) menu.classList.remove('show');
+          if (role === 'target') setTargetColumn(p.getAttribute('data-column'));
         }
         e.stopPropagation();
         return;
@@ -690,15 +869,25 @@
       '</div>';
   }
 
-  function updateMeasurementsTable(meta) {
+  function updateMeasurementsTable(meta, targetColumn) {
     const tbody = document.getElementById('measurementsTbody');
     if (!tbody) return;
-    const headers = meta && meta.headers && meta.headers.length ? meta.headers : [];
+    const headers = (meta && (meta.headers && meta.headers.length ? meta.headers : meta.column_names)) || [];
     const colMissing = (meta && meta.column_missing_pct) ? meta.column_missing_pct : {};
     const dtypes = (meta && meta.dtypes) ? meta.dtypes : {};
     if (headers.length === 0) {
       tbody.innerHTML = '<tr><td colspan="4" class="text-muted">Load or select a dataset to see columns.</td></tr>';
       return;
+    }
+    var resolvedTarget = targetColumn;
+    if (!resolvedTarget && meta && meta.default_target && headers.indexOf(meta.default_target) !== -1) resolvedTarget = meta.default_target;
+    if (!resolvedTarget) {
+      var pageWrap = document.getElementById('targetColPageDropdown');
+      if (pageWrap) {
+        var t = pageWrap.querySelector('.dropdown-trigger-text');
+        var txt = t && t.textContent ? t.textContent.trim() : '';
+        if (txt && txt !== '—' && headers.indexOf(txt) !== -1) resolvedTarget = txt;
+      }
     }
     function inferType(colName) {
       const n = (colName || '').toLowerCase();
@@ -710,7 +899,8 @@
       }
       return 'Number';
     }
-    function action(colName, missingPct) {
+    function action(colName, missingPct, isTargetRow) {
+      if (isTargetRow) return '<span class="tag teal">Target (what we predict)</span>';
       const n = (colName || '').toLowerCase();
       if (n.includes('id') || n === 'patient_id') return '<span class="tag bad">Exclude</span>';
       if (missingPct > 0) return '<span class="tag warn">Fill Missing Values</span>';
@@ -721,7 +911,8 @@
       const name = headers[i];
       const missingPct = colMissing[name] != null ? colMissing[name] : 0;
       const type = inferType(name);
-      const act = action(name, missingPct);
+      const isTarget = resolvedTarget && name === resolvedTarget;
+      const act = action(name, missingPct, isTarget);
       html += '<tr><td>' + escapeHtml(name) + '</td><td>' + escapeHtml(type) + '</td><td>' + missingPct + '%</td><td>' + act + '</td></tr>';
     }
     tbody.innerHTML = html;
@@ -734,11 +925,11 @@
   }
   window.updateMeasurementsTable = updateMeasurementsTable;
 
-  function storeMeta(meta) {
+  function storeMeta(meta, dataSource) {
     try {
       localStorage.setItem(STORAGE_CSV_META, JSON.stringify(meta));
-      if (meta) localStorage.setItem(STORAGE_STEP2_DATASOURCE, 'upload');
-    } catch (_) {}
+      if (dataSource === 'upload' || dataSource === 'default') localStorage.setItem(STORAGE_STEP2_DATASOURCE, dataSource);
+    } catch (_) { }
   }
   window.storeMeta = storeMeta;
   window.defaultStatsByDomain = defaultStatsByDomain;
@@ -747,7 +938,7 @@
     try {
       var stored = localStorage.getItem(STORAGE_DATASET_STATS);
       if (stored) return JSON.parse(stored);
-    } catch (_) {}
+    } catch (_) { }
     var domain = localStorage.getItem(STORAGE_DOMAIN) || 'Cardiology';
     return defaultStatsByDomain[domain] || defaultStatsByDomain['Cardiology'];
   }
@@ -757,23 +948,20 @@
     var measurementsEl = document.getElementById('kpiMeasurements');
     var missingEl = document.getElementById('kpiMissing');
     var titleEl = document.getElementById('classBalanceTitle');
-    var lbl0 = document.getElementById('classLbl0');
-    var lbl1 = document.getElementById('classLbl1');
-    var fill0 = document.getElementById('classFill0');
-    var fill1 = document.getElementById('classFill1');
-    var val0 = document.getElementById('classVal0');
-    var val1 = document.getElementById('classVal1');
+    var barsContainer = document.getElementById('classBarsContainer');
     var bannerEl = document.getElementById('imbalanceBanner');
+
     if (patientsEl) patientsEl.textContent = '—';
     if (measurementsEl) measurementsEl.textContent = '—';
     if (missingEl) missingEl.textContent = '—';
     if (titleEl) titleEl.textContent = 'Class Balance — Load or select a dataset';
-    if (lbl0) lbl0.textContent = 'Class 0';
-    if (lbl1) lbl1.textContent = 'Class 1';
-    if (fill0) fill0.style.width = '50%';
-    if (fill1) fill1.style.width = '50%';
-    if (val0) val0.textContent = '—';
-    if (val1) val1.textContent = '—';
+
+    if (barsContainer) {
+      barsContainer.innerHTML =
+        '<div class="bar-row"><div class="bar-lbl" id="classLbl0">Class 0</div><div class="bar-track"><div class="bar-fill" id="classFill0" style="width:50%"></div></div><div class="bar-val" id="classVal0">—</div></div>' +
+        '<div class="bar-row"><div class="bar-lbl" id="classLbl1">Class 1</div><div class="bar-track"><div class="bar-fill teal" id="classFill1" style="width:50%"></div></div><div class="bar-val" id="classVal1">—</div></div>';
+    }
+
     if (bannerEl) bannerEl.style.display = 'none';
   }
 
@@ -783,30 +971,58 @@
     var measurementsEl = document.getElementById('kpiMeasurements');
     var missingEl = document.getElementById('kpiMissing');
     var titleEl = document.getElementById('classBalanceTitle');
-    var lbl0 = document.getElementById('classLbl0');
-    var lbl1 = document.getElementById('classLbl1');
-    var fill0 = document.getElementById('classFill0');
-    var fill1 = document.getElementById('classFill1');
-    var val0 = document.getElementById('classVal0');
-    var val1 = document.getElementById('classVal1');
     var bannerEl = document.getElementById('imbalanceBanner');
+    var barsContainer = document.getElementById('classBarsContainer');
+
     if (bannerEl) bannerEl.style.display = '';
     if (patientsEl) patientsEl.textContent = stats.patients != null ? stats.patients : '—';
     if (measurementsEl) measurementsEl.textContent = stats.columns != null ? stats.columns : '—';
     if (missingEl) missingEl.textContent = (stats.missing_pct != null ? stats.missing_pct + '%' : '—');
-    var pos = stats.class_positive_pct != null ? stats.class_positive_pct : 33;
-    var neg = stats.class_negative_pct != null ? stats.class_negative_pct : 67;
+
     var posLbl = stats.positive_label || 'Positive';
     var negLbl = stats.negative_label || 'Negative';
     if (titleEl) titleEl.textContent = 'Class Balance — ' + negLbl + ' vs. ' + posLbl + '?';
-    if (lbl0) lbl0.textContent = negLbl + ' (0)';
-    if (lbl1) lbl1.textContent = posLbl + ' (1)';
-    if (fill0) fill0.style.width = neg + '%';
-    if (fill1) fill1.style.width = pos + '%';
-    if (val0) val0.textContent = neg + '%';
-    if (val1) val1.textContent = pos + '%';
-    if (bannerEl) bannerEl.innerHTML = '<div class="banner-icon">⚠</div><div><b>Imbalance detected:</b> Only ' + pos + '% are ' + posLbl.toLowerCase() + '. We will handle this in Step 3.</div>';
-    try { localStorage.setItem(STORAGE_DATASET_STATS, JSON.stringify(stats)); } catch (_) {}
+
+    if (barsContainer) {
+      barsContainer.innerHTML = '';
+      if (stats.class_distribution && stats.class_distribution.length > 0) {
+        if (titleEl) titleEl.textContent = 'Class Balance Distribution';
+        stats.class_distribution.forEach(function (cls, i) {
+          var colorClass = i > 0 ? 'teal' : '';
+          var html = '<div class="bar-row">' +
+            '<div class="bar-lbl">' + escapeHtml(cls.label) + ' (' + cls.count + ')</div>' +
+            '<div class="bar-track"><div class="bar-fill ' + colorClass + '" style="width:' + cls.pct + '%"></div></div>' +
+            '<div class="bar-val">' + cls.pct + '%</div>' +
+            '</div>';
+          barsContainer.insertAdjacentHTML('beforeend', html);
+        });
+
+        // Find most frequent class safely
+        var maxClass = stats.class_distribution[0];
+        if (bannerEl) {
+          if (maxClass.pct > 80 || stats.class_distribution.length > 10) {
+            bannerEl.innerHTML = '<div class="banner-icon">⚠</div><div><b>Imbalance / Multiclass detected:</b> Largest class (' + escapeHtml(maxClass.label) + ') is ' + maxClass.pct + '%. We will handle this in Step 3.</div>';
+          } else {
+            bannerEl.style.display = 'none';
+          }
+        }
+      } else {
+        var pos = stats.class_positive_pct != null ? stats.class_positive_pct : 33;
+        var neg = stats.class_negative_pct != null ? stats.class_negative_pct : 67;
+        var html0 = '<div class="bar-row"><div class="bar-lbl" id="classLbl0">' + escapeHtml(negLbl) + ' (0)</div><div class="bar-track"><div class="bar-fill" id="classFill0" style="width:' + neg + '%"></div></div><div class="bar-val" id="classVal0">' + neg + '%</div></div>';
+        var html1 = '<div class="bar-row"><div class="bar-lbl" id="classLbl1">' + escapeHtml(posLbl) + ' (1)</div><div class="bar-track"><div class="bar-fill teal" id="classFill1" style="width:' + pos + '%"></div></div><div class="bar-val" id="classVal1">' + pos + '%</div></div>';
+        barsContainer.innerHTML = html0 + html1;
+        if (bannerEl) {
+          if (pos < 40 || pos > 60) {
+            bannerEl.innerHTML = '<div class="banner-icon">⚠</div><div><b>Imbalance detected:</b> Only ' + pos + '% are ' + posLbl.toLowerCase() + '. We will handle this in Step 3.</div>';
+            bannerEl.style.display = '';
+          } else {
+            bannerEl.style.display = 'none';
+          }
+        }
+      }
+    }
+    try { localStorage.setItem(STORAGE_DATASET_STATS, JSON.stringify(stats)); } catch (_) { }
   }
 
   function ensureStep2StatsFromDomain() {
@@ -835,7 +1051,7 @@
     var uploadArea = document.getElementById('uploadArea');
     var useDefault = !uploadArea || uploadArea.style.display === 'none';
     var meta = null;
-    try { meta = JSON.parse(localStorage.getItem(STORAGE_CSV_META)); } catch (_) {}
+    try { meta = JSON.parse(localStorage.getItem(STORAGE_CSV_META)); } catch (_) { }
     var domain = localStorage.getItem(STORAGE_DOMAIN) || 'Cardiology';
     var def = defaultStatsByDomain[domain] || defaultStatsByDomain['Cardiology'];
     if (useDefault) ensureStep2StatsFromDomain();
@@ -945,10 +1161,11 @@
         } else {
           meta = await parseCsvMeta(file);
         }
-        storeMeta(meta);
+        storeMeta(meta, 'upload');
         setUploadOk('✓ \"' + meta.filename + '\" loaded (' + (meta.size / 1024).toFixed(0) + ' KB). ' + meta.columns + ' columns detected.');
         updateMetaUI(meta);
         if (window.updateMeasurementsTable) updateMeasurementsTable(meta);
+        fillMapperTableFromMeta(meta);
         var domain = localStorage.getItem(STORAGE_DOMAIN) || 'Cardiology';
         var def = defaultStatsByDomain[domain] || defaultStatsByDomain['Cardiology'];
         var patients = Number(meta.rows);
@@ -979,11 +1196,12 @@
   if (document.getElementById('kpiPatients')) {
     var dataSource = localStorage.getItem(STORAGE_STEP2_DATASOURCE) || '';
     var meta = null;
-    try { meta = JSON.parse(localStorage.getItem(STORAGE_CSV_META)); } catch (_) {}
+    try { meta = JSON.parse(localStorage.getItem(STORAGE_CSV_META)); } catch (_) { }
     var domain = localStorage.getItem(STORAGE_DOMAIN) || 'Cardiology';
     var def = defaultStatsByDomain[domain] || defaultStatsByDomain['Cardiology'];
     if (dataSource === 'default') {
       ensureStep2StatsFromDomain();
+      /* Target column / mapper default dataset sadece step2 IIFE içinde useDefaultDataset(domain) sonrası doldurulur — böylece her zaman seçili domain’in dataset’i kullanılır, localStorage’daki eski (başka domain) meta ile doldurulmaz. */
     } else if (dataSource === 'upload' && meta && (meta.rows != null || meta.columns != null)) {
       updateStep2Stats({
         patients: meta.rows != null ? meta.rows : def.patients,
@@ -995,6 +1213,9 @@
         negative_label: def.negative_label
       });
       if (updateMeasurementsTable && meta.headers && meta.headers.length) updateMeasurementsTable(meta);
+      if (meta && (meta.column_names || meta.headers) && (meta.column_names || meta.headers).length && typeof fillMapperTableFromMeta === 'function') {
+        fillMapperTableFromMeta(meta);
+      }
     } else {
       setStep2StatsPlaceholder();
       if (updateMeasurementsTable) updateMeasurementsTable(null);

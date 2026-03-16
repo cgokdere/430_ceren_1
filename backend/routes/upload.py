@@ -6,7 +6,7 @@ from fastapi import APIRouter, File, UploadFile, HTTPException
 from pydantic import BaseModel
 
 from services.csv_parser import parse_csv_metadata, validate_csv_content
-from services.session_store import set_upload, set_column_mapping, set_use_default_dataset, get_schema_ok, get_dataset_info, get_meta
+from services.session_store import set_upload, set_column_mapping, set_use_default_dataset, get_schema_ok, get_dataset_info, get_meta, get_target_column_stats
 
 router = APIRouter(prefix="/api", tags=["upload"])
 
@@ -82,3 +82,16 @@ async def validate_columns(column_roles: dict[str, str]):
     """TASK-8 — Column validation. Body: { \"col1\": \"target\", \"col2\": \"number\", ... }."""
     from services.csv_parser import validate_column_roles
     return validate_column_roles(column_roles)
+
+
+class TargetColumnStatsBody(BaseModel):
+    target_column: str = ""
+
+
+@router.post("/session/target-column-stats")
+def session_target_column_stats(body: TargetColumnStatsBody):
+    """Return class distribution for the given target column in the current session dataset (default or upload). Updates the side panel when user changes target."""
+    if not (body.target_column and body.target_column.strip()):
+        return {}
+    stats = get_target_column_stats(body.target_column.strip())
+    return stats or {}

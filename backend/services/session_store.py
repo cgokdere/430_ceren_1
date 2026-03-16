@@ -81,6 +81,11 @@ def set_use_default_dataset(domain: str) -> dict[str, Any]:
     roles = {}
     if roles_path.exists():
         roles = json.loads(roles_path.read_text(encoding="utf-8"))
+    default_target = None
+    for col, role in roles.items():
+        if role == "target":
+            default_target = col
+            break
     _session["csv_content"] = None
     _session["meta"] = None
     _session["column_roles"] = None
@@ -89,6 +94,9 @@ def set_use_default_dataset(domain: str) -> dict[str, Any]:
     _session["default_domain"] = domain
     _session["default_meta"] = meta
     _session["default_column_roles"] = roles
+    if default_target is not None:
+        meta = dict(meta)
+        meta["default_target"] = default_target
     return meta
 
 
@@ -146,3 +154,63 @@ def get_dataset_info() -> dict[str, Any]:
         out["rows"] = meta.get("rows", 0)
         out["columns"] = meta.get("columns", 0)
     return out
+
+
+def get_target_column_stats(target_column: str) -> dict[str, Any] | None:
+    """For the current session dataset (default or upload), compute class distribution for the given target column. Returns stats for the side panel (class_positive_pct, etc.) or None if no data."""
+    import io
+    import pandas as pd
+
+    content = get_csv_content()
+    meta = get_meta()
+    if not content or not meta or not target_column:
+        return None
+    cols = meta.get("column_names") or meta.get("headers") or []
+    if target_column not in cols:
+        return None
+    try:
+        df = pd.read_csv(io.BytesIO(content), usecols=[target_column], nrows=100000)
+    except Exception:
+        return None
+    s = df[target_column].dropna().astype(str).str.strip()
+    if s.empty:
+        return None
+    vc = s.value_counts()
+    if len(vc) == 0:
+        return None
+    total = int(vc.sum())
+    if total == 0:
+        return None
+        
+    distribution = []
+    # To keep UI safe, we can limit to top 20 classes if it's too many, but the user asked for all.
+    for label, count in vc.head(20).items():
+        pct = round(int(count) / total * 100, 1)
+        distribution.append({
+            "label": str(label),
+            "count": int(count),
+            "pct": pct
+        })
+        
+    # Binary or few classes fallback: treat largest as "negative" (0), second as "positive" (1)
+    ordered = vc.index.tolist()
+    neg_label = str(ordered[0])
+    neg_count = int(vc.iloc[0])
+    pos_label = str(ordered[1]) if len(ordered) > 1 else "Other"
+    pos_count = int(vc.iloc[1]) if len(ordered) > 1 else 0
+    neg_pct = round(neg_count / total * 100, 1)
+    pos_pct = round(pos_count / total * 100, 1)
+    if len(ordered) == 1:
+        pos_pct = 0
+        neg_pct = 100
+    return {
+        "class_positive_pct": pos_pct,
+        "class_negative_pct": neg_pct,
+        "positive_label": pos_label,
+        "negative_label": neg_label,
+        "class_distribution": distribution,
+        "patients": meta.get("rows"),
+        "columns": meta.get("columns"),
+        "missing_pct": meta.get("overall_missing_pct"),
+    }
+

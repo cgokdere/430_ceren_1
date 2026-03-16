@@ -1,10 +1,12 @@
 <!doctype html>
 <html lang="en" data-theme="nature">
+
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Step 3 — Data Preparation · HEALTH-AI ML Tool</title>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
   <script>
     if (!localStorage.getItem('healthAI_schemaOK')) {
@@ -13,6 +15,7 @@
     }
   </script>
 </head>
+
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
   <nav class="nav" role="navigation" aria-label="Main">
@@ -24,8 +27,11 @@
       </div>
     </div>
     <div class="nav-right">
-      <div class="nav-chip" id="domainBtn"><span class="nav-chip-dot"></span> Domain: <b id="domainLabel">Cardiology</b> ▾</div>
-      <button class="nav-btn" id="openA11yBtn" aria-label="Open accessibility options" style="display:flex;align-items:center;gap:6px;border:none;background:transparent;"><span class="a11y-nav-icon" aria-hidden="true"></span> Accessibility</button>
+      <div class="nav-chip" id="domainBtn"><span class="nav-chip-dot"></span> Domain: <b id="domainLabel">Cardiology</b>
+        ▾</div>
+      <button class="nav-btn" id="openA11yBtn" aria-label="Open accessibility options"
+        style="display:flex;align-items:center;gap:6px;border:none;background:transparent;"><span class="a11y-nav-icon"
+          aria-hidden="true"></span> Accessibility</button>
       <select class="theme-selector" id="themeSelector" aria-label="Choose colour theme">
         <option value="nature">Default (Green)</option>
         <option value="light">Light Theme</option>
@@ -49,28 +55,53 @@
         <div class="domain-pill" data-domain="Hepatology" role="button" tabindex="0">Hepatology</div>
         <div class="domain-pill" data-domain="Mental Health" role="button" tabindex="0">Mental Health</div>
         <div class="domain-pill" data-domain="Pulmonology" role="button" tabindex="0">Pulmonology</div>
-        <div class="domain-pill" data-domain="Haematology — Anaemia" role="button" tabindex="0">Haematology — Anaemia</div>
+        <div class="domain-pill" data-domain="Haematology — Anaemia" role="button" tabindex="0">Haematology — Anaemia
+        </div>
         <div class="domain-pill" data-domain="Dermatology" role="button" tabindex="0">Dermatology</div>
         <div class="domain-pill" data-domain="Ophthalmology" role="button" tabindex="0">Ophthalmology</div>
         <div class="domain-pill" data-domain="Orthopaedics" role="button" tabindex="0">Orthopaedics</div>
         <div class="domain-pill" data-domain="ICU / Sepsis" role="button" tabindex="0">ICU / Sepsis</div>
-        <div class="domain-pill" data-domain="Obstetrics — Fetal Health" role="button" tabindex="0">Obstetrics — Fetal Health</div>
-        <div class="domain-pill" data-domain="Cardiology — Arrhythmia" role="button" tabindex="0">Cardiology — Arrhythmia</div>
+        <div class="domain-pill" data-domain="Obstetrics — Fetal Health" role="button" tabindex="0">Obstetrics — Fetal
+          Health</div>
+        <div class="domain-pill" data-domain="Cardiology — Arrhythmia" role="button" tabindex="0">Cardiology —
+          Arrhythmia</div>
         <div class="domain-pill" data-domain="Oncology — Cervical" role="button" tabindex="0">Oncology — Cervical</div>
-        <div class="domain-pill" data-domain="Thyroid / Endocrinology" role="button" tabindex="0">Thyroid / Endocrinology</div>
+        <div class="domain-pill" data-domain="Thyroid / Endocrinology" role="button" tabindex="0">Thyroid /
+          Endocrinology</div>
         <div class="domain-pill" data-domain="Pharmacy" role="button" tabindex="0">Pharmacy</div>
         <div class="domain-pill" data-domain="Cardiology — Stroke" role="button" tabindex="0">Cardiology — Stroke</div>
       </div>
     </div>
 
     <div class="stepper" role="navigation" aria-label="Pipeline steps">
-      <a href="index.html" class="step-btn done" data-step="1"><div class="step-num"><span>1</span></div><div class="step-label"><b>Clinical Context</b><small>Use case &amp; goals</small></div></a>
-      <a href="step2.html" class="step-btn done" data-step="2"><div class="step-num"><span>2</span></div><div class="step-label"><b>Data Exploration</b><small>Upload &amp; understand</small></div></a>
-      <a href="step3.html" class="step-btn active" data-step="3" aria-current="step"><div class="step-num"><span>3</span></div><div class="step-label"><b>Data Preparation</b><small>Clean &amp; split data</small></div></a>
-      <a href="step4.html" class="step-btn" data-step="4"><div class="step-num"><span>4</span></div><div class="step-label"><b>Model &amp; Parameters</b><small>Select &amp; tune</small></div></a>
-      <a href="step5.html" class="step-btn" data-step="5"><div class="step-num"><span>5</span></div><div class="step-label"><b>Results</b><small>Metrics &amp; matrix</small></div></a>
-      <a href="step6.html" class="step-btn" data-step="6"><div class="step-num"><span>6</span></div><div class="step-label"><b>Explainability</b><small>Why this prediction?</small></div></a>
-      <a href="step7.html" class="step-btn" data-step="7"><div class="step-num"><span>7</span></div><div class="step-label"><b>Ethics &amp; Bias</b><small>Fairness check</small></div></a>
+      <a href="index.html" class="step-btn done" data-step="1">
+        <div class="step-num"><span>1</span></div>
+        <div class="step-label"><b>Clinical Context</b><small>Use case &amp; goals</small></div>
+      </a>
+      <a href="step2.html" class="step-btn done" data-step="2">
+        <div class="step-num"><span>2</span></div>
+        <div class="step-label"><b>Data Exploration</b><small>Upload &amp; understand</small></div>
+      </a>
+      <a href="step3.html" class="step-btn active" data-step="3" aria-current="step">
+        <div class="step-num"><span>3</span></div>
+        <div class="step-label"><b>Data Preparation</b><small>Clean &amp; split data</small></div>
+      </a>
+      <a href="step4.html" class="step-btn" data-step="4">
+        <div class="step-num"><span>4</span></div>
+        <div class="step-label"><b>Model &amp; Parameters</b><small>Select &amp; tune</small></div>
+      </a>
+      <a href="step5.html" class="step-btn" data-step="5">
+        <div class="step-num"><span>5</span></div>
+        <div class="step-label"><b>Results</b><small>Metrics &amp; matrix</small></div>
+      </a>
+      <a href="step6.html" class="step-btn" data-step="6">
+        <div class="step-num"><span>6</span></div>
+        <div class="step-label"><b>Explainability</b><small>Why this prediction?</small></div>
+      </a>
+      <a href="step7.html" class="step-btn" data-step="7">
+        <div class="step-num"><span>7</span></div>
+        <div class="step-label"><b>Ethics &amp; Bias</b><small>Fairness check</small></div>
+      </a>
     </div>
 
     <section class="screen active" id="step-3">
@@ -78,7 +109,8 @@
         <div>
           <span class="step-tag">STEP 3 OF 7</span>
           <h2>Data Preparation — Cleaning &amp; Organising Your Data</h2>
-          <p>Before a model can learn, the data must be clean, consistent, and split into training and testing groups.</p>
+          <p>Before a model can learn, the data must be clean, consistent, and split into training and testing groups.
+          </p>
         </div>
         <div class="hdr-right">
           <a href="step4.html" class="btn primary">Next Step →</a>
@@ -104,9 +136,13 @@
                 <span class="dropdown-trigger-icon">▾</span>
               </button>
               <div class="dropdown-panel" role="listbox">
-                <button type="button" class="dropdown-option selected" data-value="median" data-label="Fill with the middle value (median) — recommended">Fill with the middle value (median) — recommended</button>
-                <button type="button" class="dropdown-option" data-value="mode" data-label="Fill with the most common value (mode)">Fill with the most common value (mode)</button>
-                <button type="button" class="dropdown-option" data-value="remove" data-label="Remove patients with missing values">Remove patients with missing values</button>
+                <button type="button" class="dropdown-option selected" data-value="median"
+                  data-label="Fill with the middle value (median) — recommended">Fill with the middle value (median) —
+                  recommended</button>
+                <button type="button" class="dropdown-option" data-value="mode"
+                  data-label="Fill with the most common value (mode)">Fill with the most common value (mode)</button>
+                <button type="button" class="dropdown-option" data-value="remove"
+                  data-label="Remove patients with missing values">Remove patients with missing values</button>
               </div>
             </div>
             <label class="lbl">Normalisation</label>
@@ -116,8 +152,10 @@
                 <span class="dropdown-trigger-icon">▾</span>
               </button>
               <div class="dropdown-panel" role="listbox">
-                <button type="button" class="dropdown-option selected" data-value="zscore" data-label="Z-score (recommended)">Z-score (recommended)</button>
-                <button type="button" class="dropdown-option" data-value="minmax" data-label="Min-Max (0 to 1)">Min-Max (0 to 1)</button>
+                <button type="button" class="dropdown-option selected" data-value="zscore"
+                  data-label="Z-score (recommended)">Z-score (recommended)</button>
+                <button type="button" class="dropdown-option" data-value="minmax" data-label="Min-Max (0 to 1)">Min-Max
+                  (0 to 1)</button>
                 <button type="button" class="dropdown-option" data-value="none" data-label="None">None</button>
               </div>
             </div>
@@ -128,8 +166,10 @@
                 <span class="dropdown-trigger-icon">▾</span>
               </button>
               <div class="dropdown-panel" role="listbox">
-                <button type="button" class="dropdown-option selected" data-value="smote" data-label="SMOTE — Create synthetic similar cases">SMOTE — Create synthetic similar cases</button>
-                <button type="button" class="dropdown-option" data-value="weights" data-label="Class weights">Class weights</button>
+                <button type="button" class="dropdown-option selected" data-value="smote"
+                  data-label="SMOTE — Create synthetic similar cases">SMOTE — Create synthetic similar cases</button>
+                <button type="button" class="dropdown-option" data-value="weights" data-label="Class weights">Class
+                  weights</button>
                 <button type="button" class="dropdown-option" data-value="none" data-label="None">None</button>
               </div>
             </div>
@@ -143,44 +183,114 @@
           <div id="step3ResultsPlaceholder" class="card">
             <div class="card-title">Before &amp; After</div>
             <p class="text-muted" style="margin:0;padding:20px 0;text-align:center;font-style:normal;">
-              Select the options on the left (train/test split, missing values, normalisation, class imbalance) and click <strong>Apply Preparation Settings</strong> to see before/after statistics here.
+              Select the options on the left (train/test split, missing values, normalisation, class imbalance) and
+              click <strong>Apply Preparation Settings</strong> to see before/after statistics here.
             </p>
           </div>
           <div id="step3ResultsPanel" class="card" style="display:none;">
-            <p id="step3ChartsSourceNote" style="font-size:12px;color:var(--text-muted);margin:0 0 12px 0;display:none;">Values calculated from your uploaded dataset. These show how preparation affects your data for model training.</p>
+            <p id="step3ChartsSourceNote"
+              style="font-size:12px;color:var(--text-muted);margin:0 0 12px 0;display:none;">Values calculated from your
+              uploaded dataset. These show how preparation affects your data for model training.</p>
             <div class="card-title" id="step3NormTitle">Before &amp; After Normalisation — Feature distribution</div>
             <div class="grid2">
               <div>
-                <div style="font-size:11px;font-weight:600;color:var(--text-muted);text-align:center;margin-bottom:8px;">BEFORE (raw feature values)</div>
+                <div
+                  style="font-size:11px;font-weight:600;color:var(--text-muted);text-align:center;margin-bottom:8px;">
+                  BEFORE (raw feature values)</div>
                 <div class="bars">
-                  <div class="bar-row"><div class="bar-lbl">Min</div><div class="bar-track"><div class="bar-fill bad" id="normBeforeMinBar" style="width:14%"></div></div><div class="bar-val" id="normBeforeMinVal">14%</div></div>
-                  <div class="bar-row"><div class="bar-lbl">Avg</div><div class="bar-track"><div class="bar-fill" id="normBeforeAvgBar" style="width:38%"></div></div><div class="bar-val" id="normBeforeAvgVal">38%</div></div>
-                  <div class="bar-row"><div class="bar-lbl">Max</div><div class="bar-track"><div class="bar-fill teal" id="normBeforeMaxBar" style="width:80%"></div></div><div class="bar-val" id="normBeforeMaxVal">80%</div></div>
+                  <div class="bar-row">
+                    <div class="bar-lbl">Min</div>
+                    <div class="bar-track">
+                      <div class="bar-fill bad" id="normBeforeMinBar" style="width:14%"></div>
+                    </div>
+                    <div class="bar-val" id="normBeforeMinVal">14%</div>
+                  </div>
+                  <div class="bar-row">
+                    <div class="bar-lbl">Avg</div>
+                    <div class="bar-track">
+                      <div class="bar-fill" id="normBeforeAvgBar" style="width:38%"></div>
+                    </div>
+                    <div class="bar-val" id="normBeforeAvgVal">38%</div>
+                  </div>
+                  <div class="bar-row">
+                    <div class="bar-lbl">Max</div>
+                    <div class="bar-track">
+                      <div class="bar-fill teal" id="normBeforeMaxBar" style="width:80%"></div>
+                    </div>
+                    <div class="bar-val" id="normBeforeMaxVal">80%</div>
+                  </div>
                 </div>
               </div>
               <div>
-                <div style="font-size:11px;font-weight:600;color:var(--text-muted);text-align:center;margin-bottom:8px;" id="step3NormAfterLabel">AFTER (0–1)</div>
+                <div style="font-size:11px;font-weight:600;color:var(--text-muted);text-align:center;margin-bottom:8px;"
+                  id="step3NormAfterLabel">AFTER (0–1)</div>
                 <div class="bars">
-                  <div class="bar-row"><div class="bar-lbl">Min</div><div class="bar-track"><div class="bar-fill bad" id="normAfterMinBar" style="width:0%"></div></div><div class="bar-val" id="normAfterMinVal">0.00</div></div>
-                  <div class="bar-row"><div class="bar-lbl">Avg</div><div class="bar-track"><div class="bar-fill" id="normAfterAvgBar" style="width:50%"></div></div><div class="bar-val" id="normAfterAvgVal">0.50</div></div>
-                  <div class="bar-row"><div class="bar-lbl">Max</div><div class="bar-track"><div class="bar-fill teal" id="normAfterMaxBar" style="width:100%"></div></div><div class="bar-val" id="normAfterMaxVal">1.00</div></div>
+                  <div class="bar-row">
+                    <div class="bar-lbl">Min</div>
+                    <div class="bar-track">
+                      <div class="bar-fill bad" id="normAfterMinBar" style="width:0%"></div>
+                    </div>
+                    <div class="bar-val" id="normAfterMinVal">0.00</div>
+                  </div>
+                  <div class="bar-row">
+                    <div class="bar-lbl">Avg</div>
+                    <div class="bar-track">
+                      <div class="bar-fill" id="normAfterAvgBar" style="width:50%"></div>
+                    </div>
+                    <div class="bar-val" id="normAfterAvgVal">0.50</div>
+                  </div>
+                  <div class="bar-row">
+                    <div class="bar-lbl">Max</div>
+                    <div class="bar-track">
+                      <div class="bar-fill teal" id="normAfterMaxBar" style="width:100%"></div>
+                    </div>
+                    <div class="bar-val" id="normAfterMaxVal">1.00</div>
+                  </div>
                 </div>
               </div>
             </div>
-            <div class="card-title" style="margin-top:16px;" id="step3BalanceTitle">Class Balance — Before &amp; After SMOTE</div>
+            <div class="card-title" style="margin-top:16px;" id="step3BalanceTitle">Class Balance — Before &amp; After
+              SMOTE</div>
             <div class="grid2">
               <div>
-                <div style="font-size:11px;font-weight:600;color:var(--text-muted);text-align:center;margin-bottom:8px;">BEFORE (training set)</div>
+                <div
+                  style="font-size:11px;font-weight:600;color:var(--text-muted);text-align:center;margin-bottom:8px;">
+                  BEFORE (training set)</div>
                 <div class="bars">
-                  <div class="bar-row"><div class="bar-lbl">Not Readmitted</div><div class="bar-track"><div class="bar-fill" id="balanceBefore0Bar" style="width:67%"></div></div><div class="bar-val" id="balanceBefore0Val">67%</div></div>
-                  <div class="bar-row"><div class="bar-lbl">Readmitted</div><div class="bar-track"><div class="bar-fill warn" id="balanceBefore1Bar" style="width:33%"></div></div><div class="bar-val" id="balanceBefore1Val">33%</div></div>
+                  <div class="bar-row">
+                    <div class="bar-lbl">Not Readmitted</div>
+                    <div class="bar-track">
+                      <div class="bar-fill" id="balanceBefore0Bar" style="width:67%"></div>
+                    </div>
+                    <div class="bar-val" id="balanceBefore0Val">67%</div>
+                  </div>
+                  <div class="bar-row">
+                    <div class="bar-lbl">Readmitted</div>
+                    <div class="bar-track">
+                      <div class="bar-fill warn" id="balanceBefore1Bar" style="width:33%"></div>
+                    </div>
+                    <div class="bar-val" id="balanceBefore1Val">33%</div>
+                  </div>
                 </div>
               </div>
               <div>
-                <div style="font-size:11px;font-weight:600;color:var(--text-muted);text-align:center;margin-bottom:8px;" id="step3BalanceAfterLabel">AFTER SMOTE</div>
+                <div style="font-size:11px;font-weight:600;color:var(--text-muted);text-align:center;margin-bottom:8px;"
+                  id="step3BalanceAfterLabel">AFTER SMOTE</div>
                 <div class="bars">
-                  <div class="bar-row"><div class="bar-lbl">Not Readmitted</div><div class="bar-track"><div class="bar-fill" id="balanceAfter0Bar" style="width:50%"></div></div><div class="bar-val" id="balanceAfter0Val">50%</div></div>
-                  <div class="bar-row"><div class="bar-lbl">Readmitted</div><div class="bar-track"><div class="bar-fill teal" id="balanceAfter1Bar" style="width:50%"></div></div><div class="bar-val" id="balanceAfter1Val">50%</div></div>
+                  <div class="bar-row">
+                    <div class="bar-lbl">Not Readmitted</div>
+                    <div class="bar-track">
+                      <div class="bar-fill" id="balanceAfter0Bar" style="width:50%"></div>
+                    </div>
+                    <div class="bar-val" id="balanceAfter0Val">50%</div>
+                  </div>
+                  <div class="bar-row">
+                    <div class="bar-lbl">Readmitted</div>
+                    <div class="bar-track">
+                      <div class="bar-fill teal" id="balanceAfter1Bar" style="width:50%"></div>
+                    </div>
+                    <div class="bar-val" id="balanceAfter1Val">50%</div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -203,9 +313,22 @@
 
   <div class="a11y-overlay" id="a11yOverlay">
     <div class="a11y-box">
-      <div class="a11y-title-row"><div class="a11y-title"><span class="a11y-nav-icon" aria-hidden="true"></span> Accessibility</div><button class="a11y-close" id="a11yCloseBtn">✕</button></div>
-      <div class="a11y-setting"><div class="a11y-setting-title">Text Size</div><div class="a11y-toggle-group"><button class="a11y-toggle-btn active" id="btnTextStandard">Standard</button><button class="a11y-toggle-btn" id="btnTextLarge">Large +</button></div></div>
-      <div class="a11y-setting"><div class="a11y-setting-title">Contrast</div><div class="a11y-toggle-group"><button class="a11y-toggle-btn active" id="btnContrastStandard">Standard</button><button class="a11y-toggle-btn" id="btnContrastHigh">Colorblind</button></div></div>
+      <div class="a11y-title-row">
+        <div class="a11y-title"><span class="a11y-nav-icon" aria-hidden="true"></span> Accessibility</div><button
+          class="a11y-close" id="a11yCloseBtn">✕</button>
+      </div>
+      <div class="a11y-setting">
+        <div class="a11y-setting-title">Text Size</div>
+        <div class="a11y-toggle-group"><button class="a11y-toggle-btn active"
+            id="btnTextStandard">Standard</button><button class="a11y-toggle-btn" id="btnTextLarge">Large +</button>
+        </div>
+      </div>
+      <div class="a11y-setting">
+        <div class="a11y-setting-title">Contrast</div>
+        <div class="a11y-toggle-group"><button class="a11y-toggle-btn active"
+            id="btnContrastStandard">Standard</button><button class="a11y-toggle-btn"
+            id="btnContrastHigh">Colorblind</button></div>
+      </div>
     </div>
   </div>
   <div class="custom-confirm-overlay" id="customConfirmOverlay">
@@ -213,7 +336,8 @@
       <div class="custom-confirm-icon">⚠</div>
       <div class="custom-confirm-title" id="customConfirmTitle">Are you sure?</div>
       <div class="custom-confirm-message" id="customConfirmMessage"></div>
-      <div class="custom-confirm-actions"><button class="btn" id="customConfirmCancel">Cancel</button><button class="btn primary" id="customConfirmOk">Yes, proceed</button></div>
+      <div class="custom-confirm-actions"><button class="btn" id="customConfirmCancel">Cancel</button><button
+          class="btn primary" id="customConfirmOk">Yes, proceed</button></div>
     </div>
   </div>
 
@@ -262,7 +386,7 @@
     }
     if (splitSlider) {
       updateSplitHint();
-      splitSlider.addEventListener('input', function() {
+      splitSlider.addEventListener('input', function () {
         var v = this.value;
         splitVal.textContent = v + '%';
         updateSplitHint();
@@ -337,20 +461,31 @@
       if (el && el.querySelector('div:last-child')) el.querySelector('div:last-child').innerHTML = '<b>Ready:</b> Data is clean, split (' + trainCount + ' train / ' + testCount + ' test), and balanced. Proceed to Step 4 to choose a model.';
     }
     function updateStep3ClassBalanceFromBackend(res) {
-      var pct0 = function (o) { return o && (o.pct[0] != null ? o.pct[0] : o.pct['0']); };
-      var pct1 = function (o) { return o && (o.pct[1] != null ? o.pct[1] : o.pct['1']); };
       var before = res.class_balance_before;
       var after = res.class_balance_after_smote;
       var el;
-      if (before && (pct0(before) != null || pct1(before) != null)) {
-        var b0 = pct0(before); var b1 = pct1(before);
-        if (b0 != null) { el = document.getElementById('balanceBefore0Bar'); if (el) el.style.width = b0 + '%'; el = document.getElementById('balanceBefore0Val'); if (el) el.textContent = b0 + '%'; }
-        if (b1 != null) { el = document.getElementById('balanceBefore1Bar'); if (el) el.style.width = b1 + '%'; el = document.getElementById('balanceBefore1Val'); if (el) el.textContent = b1 + '%'; }
-      }
-      if (after && (pct0(after) != null || pct1(after) != null)) {
-        var a0 = pct0(after); var a1 = pct1(after);
-        if (a0 != null) { el = document.getElementById('balanceAfter0Bar'); if (el) el.style.width = a0 + '%'; el = document.getElementById('balanceAfter0Val'); if (el) el.textContent = a0 + '%'; }
-        if (a1 != null) { el = document.getElementById('balanceAfter1Bar'); if (el) el.style.width = a1 + '%'; el = document.getElementById('balanceAfter1Val'); if (el) el.textContent = a1 + '%'; }
+      if (before && before.pct) {
+        var keys = Object.keys(before.pct);
+        if (keys.length >= 2) {
+          // Sort keys by highest percentage (majority class) to lowest (minority class)
+          keys.sort(function (a, b) { return before.pct[b] - before.pct[a]; });
+          var k0 = keys[0], k1 = keys[1];
+          var b0 = before.pct[k0], b1 = before.pct[k1];
+          el = document.getElementById('balanceBefore0Bar'); if (el) el.style.width = b0 + '%'; el = document.getElementById('balanceBefore0Val'); if (el) el.textContent = b0 + '%';
+          el = document.getElementById('balanceBefore1Bar'); if (el) el.style.width = b1 + '%'; el = document.getElementById('balanceBefore1Val'); if (el) el.textContent = b1 + '%';
+          // Also try to update the labels if they exist
+          el = document.querySelector('#balanceBefore0Bar').parentElement.previousElementSibling; if (el) el.textContent = String(k0);
+          el = document.querySelector('#balanceBefore1Bar').parentElement.previousElementSibling; if (el) el.textContent = String(k1);
+
+          if (after && after.pct) {
+            var a0 = after.pct[k0] != null ? after.pct[k0] : 0;
+            var a1 = after.pct[k1] != null ? after.pct[k1] : 0;
+            el = document.getElementById('balanceAfter0Bar'); if (el) el.style.width = a0 + '%'; el = document.getElementById('balanceAfter0Val'); if (el) el.textContent = a0 + '%';
+            el = document.getElementById('balanceAfter1Bar'); if (el) el.style.width = a1 + '%'; el = document.getElementById('balanceAfter1Val'); if (el) el.textContent = a1 + '%';
+            el = document.querySelector('#balanceAfter0Bar').parentElement.previousElementSibling; if (el) el.textContent = String(k0);
+            el = document.querySelector('#balanceAfter1Bar').parentElement.previousElementSibling; if (el) el.textContent = String(k1);
+          }
+        }
       }
     }
     function updateStep3NormFromBackend(res) {
@@ -382,7 +517,7 @@
       }
     }
     if (applyBtn && applyStatus) {
-      applyBtn.addEventListener('click', function() {
+      applyBtn.addEventListener('click', function () {
         var trainRatio = splitSlider ? parseFloat(splitSlider.value) / 100 : 0.8;
         var total = step3TotalPatients();
         var trainCount = Math.round(total * trainRatio);
@@ -404,7 +539,7 @@
             missing_strategy: missingVal,
             normalisation: norm,
             smote: imbalance === 'smote'
-          }).then(function(res) {
+          }).then(function (res) {
             applyStatus.className = 'banner good';
             applyStatus.innerHTML = '<div class="banner-icon">✓</div><div><b>Success:</b> Data is clean, split (' + (res.train_count || trainCount) + ' train / ' + (res.test_count || testCount) + ' test), and balanced. Proceed to Step 4.</div>';
             updateStep3ResultsFromStats(res.train_count || trainCount, res.test_count || testCount, null, options);
@@ -415,7 +550,7 @@
               var note = document.getElementById('step3ChartsSourceNote');
               if (note) note.style.display = 'block';
             }
-          }).catch(function(err) {
+          }).catch(function (err) {
             applyStatus.className = 'banner bad';
             applyStatus.innerHTML = '<div class="banner-icon">⚠</div><div><b>Preparation failed:</b> ' + (err && err.message ? err.message : 'Upload a CSV in Step 2 and save column mapping, then try again.') + '</div>';
             if (resultsPlaceholder) resultsPlaceholder.style.display = '';
@@ -430,9 +565,10 @@
           applyStatus.className = 'banner good';
           applyStatus.innerHTML = '<div class="banner-icon">✓</div><div><b>Ready:</b> Data is clean, split (' + trainCount + ' train / ' + testCount + ' test), and balanced. Proceed to Step 4.</div>';
         }
-        try { localStorage.setItem('healthAI_step3Done', '1'); } catch (_) {}
+        try { localStorage.setItem('healthAI_step3Done', '1'); } catch (_) { }
       });
     }
   </script>
 </body>
+
 </html>
